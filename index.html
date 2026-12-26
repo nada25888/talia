@@ -1,1 +1,164 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طليعة | Tali'a — فرص ديسمبر 2026</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <svg class="brand-logo" viewBox="0 0 120 120" width="38" height="38" aria-label="شعار طليعة">
+        <circle cx="60" cy="60" r="56" fill="#0D2538" stroke="#F9B000" stroke-width="3" stroke-opacity="0.5" />
+        <circle cx="60" cy="27" r="7.5" fill="#F9B000" />
+        <polygon points="60,42 92,72 84,80 60,57 36,80 28,72" fill="#F9B000" />
+        <polygon points="60,62 92,92 84,100 60,77 36,100 28,92" fill="#FFFFFF" />
+      </svg>
+      <span class="brand-name">طليعة</span>
+    </a>
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <nav id="drawer" class="drawer" hidden>
+    <a href="#opportunities">الفرص المفتوحة</a>
+    <a href="#how">إزاي تستخدم الدليل</a>
+    <a href="#faq">الأسئلة الشائعة</a>
+    <a href="#channels">قنوات التواصل</a>
+  </nav>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span>مفتوح الآن · تحديث ديسمبر 2026</span>
+      </div>
+      <h1>فرص حقيقية.<br />في مكان واحد<br />كل شهر.</h1>
+      <p class="lead">دليل شبابي يجمع المسابقات وبرامج التطوع المفتوحة للطلاب والشباب في مصر والعالم، بروابط رسمية مراجَعة قبل النشر.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#opportunities">تصفّح الفرص ←</a>
+        <a class="btn btn-outline" href="#channels">انضم لقناة الواتساب</a>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="ملخص الدليل">
+      <div class="stat">
+        <strong id="openCount">10</strong>
+        <span>فرصة مفتوحة حالياً</span>
+      </div>
+      <div class="stat">
+        <strong>شهري</strong>
+        <span>مراجعة وتحديث الروابط</span>
+      </div>
+      <div class="stat">
+        <strong>مصر والعالم</strong>
+        <span>أونلاين وحضوري</span>
+      </div>
+      <div class="stat">
+        <strong>مجاني</strong>
+        <span>روابط تقديم مباشرة</span>
+      </div>
+    </section>
+
+    <section id="opportunities" class="block">
+      <div class="block-head">
+        <h2>الفرص المفتوحة الآن.</h2>
+        <p>اختار النوع واضغط على اسم الفرصة للدخول إلى صفحتها مباشرة.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="تصنيف الفرص">
+        <button class="chip active" data-filter="all" type="button">الكل</button>
+        <button class="chip" data-filter="competition" type="button">مسابقات</button>
+        <button class="chip" data-filter="volunteering" type="button">تطوع</button>
+      </div>
+
+      <div id="oppList" class="opp-list"></div>
+    </section>
+
+    <section id="how" class="block">
+      <div class="block-head">
+        <h2>3 خطوات.</h2>
+        <p>من أول زيارة للصفحة لحد ما تقدّم على الفرصة المناسبة ليك.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>اختار الفرصة المناسبة لسنك</strong>
+            <p>فلتر بين المسابقات والتطوع وشوف آخر ميعاد للتقديم.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>راجع الشروط من المصدر</strong>
+            <p>اضغط على الرابط واقرأ التفاصيل الكاملة قبل ما تجهّز ملفك.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>تابع قناة الواتساب</strong>
+            <p>بننزّل تنبيه أول ما فرصة جديدة تفتح أو ميعاد يقرب يقفل.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="faq" class="block">
+      <div class="block-head">
+        <h2>الأسئلة الشائعة.</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>هل التقديم بيتم من جوه موقع طليعة؟</summary>
+          <p>لا، طليعة بتجمعلك الفرص وتوصّلك بالرابط المباشر عشان تقدّم عند الجهة المنظمة نفسها بأمان.</p>
+        </details>
+        <details>
+          <summary>كل قد إيه بتتحدّث القائمة؟</summary>
+          <p>بنراجع القائمة كل شهر، وأي فرصة ميعادها يعدّي بنشيلها من الواجهة ونضيف مكانها الفرص المفتوحة الجديدة.</p>
+        </details>
+        <details>
+          <summary>هل الفرص للطلاب في مصر بس؟</summary>
+          <p>لا، بنجمع فرص داخل مصر وفرص دولية أونلاين متاحة للمشاركين من مصر وباقي الدول.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="channels" class="cta-box">
+      <h2>انضم لقناة طليعة على واتساب</h2>
+      <p>عشان توصلك الفرص أول بأول من غير ما تفوتك مواعيد التقديم.</p>
+      <a id="waLink" class="btn btn-primary" href="https://whatsapp.com" target="_blank" rel="noopener noreferrer">انضم لقناة الواتساب ←</a>
+      <p class="soon-note">قريباً: صفحات طليعة على فيسبوك وإنستجرام.</p>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <strong>طليعة</strong>
+        <span>دليل الفرص الشهرية — مصر</span>
+      </div>
+      <p class="copy">© 2026 جميع الحقوق محفوظة لطليعة.</p>
+    </footer>
+  </main>
+
+  <div class="sticky-bar">
+    <div>
+      <strong>طليعة · ديسمبر 2026</strong>
+      <span>فرص مفتوحة ومحدّثة شهرياً</span>
+    </div>
+    <a class="sticky-btn" href="#channels">قناة الواتساب ←</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
