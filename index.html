@@ -48,6 +48,12 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mute)}foot
 section[hidden]{display:none}header nav{max-height:70vh;overflow:auto}
 article{box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s}
 article:hover,article:active{transform:translateY(-6px);box-shadow:0 18px 32px rgba(0,0,0,.45)}
+/* صورة الفرصة: فوق الكارت في القايمة، وكبيرة جوّه التفاصيل */
+article.opp{padding:0;overflow:hidden;display:flex;flex-direction:column}
+article.opp .opp-body{padding:20px}
+article.opp .thumb{display:block;width:100%;height:160px;object-fit:cover;background:#26394a;flex:none}
+article.opp details .shot{display:block;width:100%;height:240px;object-fit:cover;border-radius:16px;background:#26394a;margin:10px 0 12px}
+@media(max-width:520px){article.opp .thumb{height:150px}article.opp details .shot{height:190px}}
 @media(prefers-reduced-motion:no-preference){article{animation:float 5s ease-in-out infinite}article:nth-child(even){animation-delay:-2.5s}article:has(details[open]){animation:none}}
 @keyframes float{50%{translate:0 -5px}}
 footer{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));text-align:start}
@@ -71,7 +77,7 @@ footer h3{color:var(--gold)}footer div:first-child h3{color:#fff}footer a,footer
 <section data-v="home"><h2>اكتشف الفرص</h2><div class="grid" id="latest"></div><a class="btn" href="#opps">عرض جميع الفرص</a></section>
 <section data-v="home"><h2>من نحن</h2><p>طليعة مبادرة شبابية مجتمعية رقمية تهدف إلى تسهيل وصول الأفراد إلى الفرص التعليمية والتطوعية والتطويرية.</p><a class="btn" href="#about">اعرف أكثر</a></section>
 <section data-v="home"><h2>مجالات عملنا</h2><div class="grid"><article><i>🎓</i><h3><a href="#grants">الفرص التعليمية</a></h3></article><article><i>💡</i><h3><a href="#contests">المسابقات والابتكار</a></h3></article><article><i>🤝</i><h3><a href="#volunteer">التطوع والمشاركة المجتمعية</a></h3></article><article><i>📈</i><h3><a href="#learn">المهارات والتطوير</a></h3></article><article><i>🚀</i><h3><a href="#business">ريادة الأعمال والأفكار</a></h3></article><article><i>🧭</i><h3><a href="#guide">المجتمع والإرشاد</a></h3></article></div></section>
-<section data-v="home"><h2>كن جزءًا من الأثر</h2><p>التطوع قيد التجهيز. تابع القناة لمعرفة موعد فتح الدفعة الأولى.</p><a class="btn main" href="#join">تعرّف على الفريق</a></section>
+<section data-v="home"><h2>كن جزءًا من الأثر</h2><p>التطوع مفتوح الآن. اختار الفريق اللي يناسبك وقدّم طلبك، وهنرجع لك على واتساب.</p><a class="btn main" href="volunteer.html">قدّم للتطوع</a></section>
 <section data-v="home"><h2>لماذا طليعة؟</h2><ul><li>الوصول إلى فرص متنوعة.</li><li>نعمل على مراجعة مصادر الفرص.</li><li>سهولة الوصول إلى المعلومات.</li><li>محتوى إرشادي يساعد على الاستفادة من الفرص.</li><li>مجتمع قائم على التعاون والتعلم.</li></ul></section>
 
 <section data-v="opps" id="opps"><h2>الفرص</h2><p id="reviewed">المفتوح والقريب في الأول. آخر مراجعة: 2 يناير 2027، وراجع الموقع الرسمي قبل ما تقدّم.</p><input id="find" type="search" placeholder="ابحث باسم الفرصة أو الدولة" aria-label="بحث" style="width:100%;font:inherit;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px"><div class="filters" id="nav"></div><div class="grid" id="list"></div><details class="more"><summary>أرشيف الفرص السابقة</summary><div class="grid" id="old"></div></details></section>
@@ -83,7 +89,7 @@ footer h3{color:var(--gold)}footer div:first-child h3{color:#fff}footer a,footer
 <article><h3>الرسالة | <bdi>Mission</bdi></h3><p>ربط الشباب بالفرص الحقيقية، وتسهيل وصولهم إلى مصادر التعلم والتطوير، وتشجيعهم على المشاركة المجتمعية والعمل التطوعي، وبناء مساحة رقمية تجمع المعرفة والفرص والأشخاص أصحاب الطموح.</p></article></div>
 <h3>القيم | <bdi>Our Values</bdi></h3><div class="filters"><span class="pill">المصداقية والشفافية.</span><span class="pill">إتاحة الفرص للجميع.</span><span class="pill">التعاون والعمل الجماعي.</span><span class="pill">التعلم المستمر.</span><span class="pill">المسؤولية والأثر المجتمعي.</span><span class="pill">الابتكار والمبادرة.</span></div><h3>الأهداف</h3><ul><li>تسهيل وصول الأفراد إلى الفرص المناسبة.</li><li>نشر المعرفة والمصادر التعليمية.</li><li>تشجيع المشاركة التطوعية.</li><li>دعم تطوير المهارات.</li><li>بناء مجتمع عربي متعاون.</li><li>مساعدة الأفراد على اكتشاف إمكاناتهم.</li></ul></section>
 
-<section data-v="faq" class="faq"><h2>الأسئلة الشائعة</h2><details><summary>ما هي مبادرة طليعة؟</summary><p>طليعة مبادرة شبابية مجتمعية رقمية تعمل على تسهيل الوصول إلى الفرص التعليمية والتطوعية والتطويرية، ونشر المعرفة والأدلة الإرشادية.</p></details><details><summary>هل استخدام الموقع مجاني؟</summary><p>نعم، تصفح الموقع والاطلاع على الفرص والمحتوى المنشور متاح مجانًا. وقد تكون لبعض الفرص شروط أو رسوم تحددها الجهة المنظمة، وسنوضح ذلك في تفاصيلها.</p></details><details><summary>من يمكنه الاستفادة من طليعة؟</summary><p>طليعة تستهدف مختلف الأعمار والمراحل، مع مراعاة شروط السن والأهلية الخاصة بكل فرصة.</p></details><details><summary>هل الفرص متاحة لجميع الدول؟</summary><p>نسعى إلى توفير فرص من مختلف الدول العربية والعالم، لكن لكل فرصة نطاق جغرافي وشروط مشاركة محددة.</p></details><details><summary>هل طليعة هي الجهة التي تقدم المنح أو تنظم المسابقات؟</summary><p>لا، طليعة مبادرة لنشر الفرص والتعريف بها. الجهة المعلنة هي المسؤولة عن التقديم والاختيار والقبول.</p></details><details><summary>كيف أتأكد من مصداقية الفرص؟</summary><p>نعمل على مراجعة مصادر الفرص والاعتماد قدر الإمكان على الروابط الرسمية، ونوضح الجهة المنظمة وشروط التقديم ومصدر الإعلان.</p></details><details><summary>كيف أنضم إلى فريق أبطال طليعة؟</summary><p>باب التطوع لم يُفتح بعد. يمكنك التواصل معنا عبر واتساب الأعمال أو البريد الإلكتروني الموجودين في صفحة «تواصل معنا» للاستفسار عن التطوع وخطوات الانضمام عند فتح الباب.</p></details><details><summary>هل يمكنني ترشيح فرصة لطليعة؟</summary><p>نعم، أرسل لنا الفرصة ورابط مصدرها الرسمي عبر واتساب الأعمال أو البريد الإلكتروني الموجودين في صفحة «تواصل معنا»، وسنراجعها قبل نشرها.</p></details><details><summary>هل أحصل على شهادة عند الانضمام كمتطوع؟</summary><p>أي توثيق أو شهادات مرتبطة بالتطوع سيتم توضيح شروطها وتوافرها بشكل صريح، ولا نضمن إصدار شهادة لكل مشاركة.</p></details><details><summary>كيف أتواصل مع فريق طليعة؟</summary><p>يمكنك التواصل معنا حاليًا عبر واتساب الأعمال أو البريد الإلكتروني الموجودين في صفحة «تواصل معنا».</p></details></section>
+<section data-v="faq" class="faq"><h2>الأسئلة الشائعة</h2><details><summary>ما هي مبادرة طليعة؟</summary><p>طليعة مبادرة شبابية مجتمعية رقمية تعمل على تسهيل الوصول إلى الفرص التعليمية والتطوعية والتطويرية، ونشر المعرفة والأدلة الإرشادية.</p></details><details><summary>هل استخدام الموقع مجاني؟</summary><p>نعم، تصفح الموقع والاطلاع على الفرص والمحتوى المنشور متاح مجانًا. وقد تكون لبعض الفرص شروط أو رسوم تحددها الجهة المنظمة، وسنوضح ذلك في تفاصيلها.</p></details><details><summary>من يمكنه الاستفادة من طليعة؟</summary><p>طليعة تستهدف مختلف الأعمار والمراحل، مع مراعاة شروط السن والأهلية الخاصة بكل فرصة.</p></details><details><summary>هل الفرص متاحة لجميع الدول؟</summary><p>نسعى إلى توفير فرص من مختلف الدول العربية والعالم، لكن لكل فرصة نطاق جغرافي وشروط مشاركة محددة.</p></details><details><summary>هل طليعة هي الجهة التي تقدم المنح أو تنظم المسابقات؟</summary><p>لا، طليعة مبادرة لنشر الفرص والتعريف بها. الجهة المعلنة هي المسؤولة عن التقديم والاختيار والقبول.</p></details><details><summary>كيف أتأكد من مصداقية الفرص؟</summary><p>نعمل على مراجعة مصادر الفرص والاعتماد قدر الإمكان على الروابط الرسمية، ونوضح الجهة المنظمة وشروط التقديم ومصدر الإعلان.</p></details><details><summary>كيف أنضم إلى فريق أبطال طليعة؟</summary><p>باب التطوع مفتوح الآن. من صفحة «أبطال طليعة» اختار الفريق اللي يناسبك وقدّم طلبك من الفورم، وهنرجع لك على واتساب على الرقم اللي تكتبه.</p></details><details><summary>هل يمكنني ترشيح فرصة لطليعة؟</summary><p>نعم، أرسل لنا الفرصة ورابط مصدرها الرسمي عبر واتساب الأعمال أو البريد الإلكتروني الموجودين في صفحة «تواصل معنا»، وسنراجعها قبل نشرها.</p></details><details><summary>هل أحصل على شهادة عند الانضمام كمتطوع؟</summary><p>أي توثيق أو شهادات مرتبطة بالتطوع سيتم توضيح شروطها وتوافرها بشكل صريح، ولا نضمن إصدار شهادة لكل مشاركة.</p></details><details><summary>كيف أتواصل مع فريق طليعة؟</summary><p>يمكنك التواصل معنا حاليًا عبر واتساب الأعمال أو البريد الإلكتروني الموجودين في صفحة «تواصل معنا».</p></details></section>
 
 
 <section data-v="learn"><h2>التعلم</h2><p>كورسات ومصادر في البرمجة والذكاء الاصطناعي واللغات والتصميم والمهارات الشخصية. بنضيف فيها أول بأول.</p><a class="btn" href="#courses">شوف الكورسات</a></section>
@@ -122,20 +128,25 @@ function dateText(v,c){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||""));
 function fromRow(r){const e=endOf(r.deadline);
  const d={c:r.category||"",i:ICON[r.category]||"✨",t:r.title||"",p:r.description||"",
   li:String(r.requirements||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean),
-  u:safeUrl(r.link),date:dateText(r.deadline,r.category)};
+  u:safeUrl(r.link),date:dateText(r.deadline,r.category),img:safeUrl(r.image_url)};
  if(e)d.end=e.toISOString();
  if(r.status=="closed")d.s="قفلت";
  return d}
 function sortData(){const now=Date.now(),t=v=>v.end?new Date(v.end).getTime():null;
  data.sort((a,b)=>{const ea=t(a),eb=t(b),na=ea==null,nb=eb==null,pa=na?false:ea<now,pb=nb?false:eb<now;
   if(pa!==pb)return pa?1:-1;if(na!==nb)return na?1:-1;if(na)return 0;return ea-eb})}
-const card=d=>`<article><i>${esc(d.i)}</i><h3>${esc(d.t)}</h3><p>${esc(d.p)}</p><p class="gold">${esc(d.c)} | ${esc(left(d))}</p><details class="more"><summary>التفاصيل</summary><ul>${d.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p>${esc(d.date)}</p>${d.u?`<a class="btn main" href="${esc(d.u)}" target="_blank" rel="noopener">الموقع الرسمي</a>`:""}<a class="btn" href="${esc(share(d))}" target="_blank" rel="noopener">ابعتها لصاحبك</a></details></article>`;
+const pic=(d,cls)=>d.img?`<img class="${cls}" src="${esc(d.img)}" alt="${esc(d.t)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+const card=d=>`<article class="opp">${pic(d,"thumb")}<div class="opp-body"><i>${esc(d.i)}</i><h3>${esc(d.t)}</h3><p>${esc(d.p)}</p><p class="gold">${esc(d.c)} | ${esc(left(d))}</p><details class="more"><summary>التفاصيل</summary>${pic(d,"shot")}<ul>${d.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p>${esc(d.date)}</p>${d.u?`<a class="btn main" href="${esc(d.u)}" target="_blank" rel="noopener">الموقع الرسمي</a>`:""}<a class="btn" href="${esc(share(d))}" target="_blank" rel="noopener">ابعتها لصاحبك</a></details></div></article>`;
 async function load(){
  state="loading";draw();
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
  try{
-  const q=SB_URL+"/rest/v1/"+SB_TABLE+"?select=title,category,description,requirements,deadline,link,status,published_at,updated_at&status=in.(published,closed)";
-  const res=await fetch(q,{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},cache:"no-store",signal:ctrl.signal});
+  const FIELDS="title,category,description,requirements,deadline,link,status,published_at,updated_at";
+  const q=f=>SB_URL+"/rest/v1/"+SB_TABLE+"?select="+f+"&status=in.(published,closed)";
+  const opts={headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},cache:"no-store",signal:ctrl.signal};
+  let res=await fetch(q(FIELDS+",image_url"),opts);
+  // لو عمود الصورة لسه مش موجود في الداتابيز، بنجيب الفرص من غيره بدل ما الصفحة تفشل
+  if(!res.ok)res=await fetch(q(FIELDS),opts);
   if(!res.ok)throw new Error("HTTP "+res.status);
   const rows=await res.json();
   if(!Array.isArray(rows))throw new Error("payload");

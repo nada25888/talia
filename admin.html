@@ -189,6 +189,19 @@ table.tbl tbody tr:hover{background:rgba(255,255,255,.015)}
 .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
 .span2{grid-column:1/-1}
 
+/* ---------- صورة الفرصة ---------- */
+.imgfield{display:flex;gap:10px;align-items:flex-start}
+.imgfield .inp{flex:1;min-width:0}
+.imgprev{width:118px;height:74px;flex:none;border-radius:10px;border:1px solid var(--line);background:rgba(13,27,38,.45);display:grid;place-items:center;overflow:hidden}
+.imgprev img{display:none;width:100%;height:100%;object-fit:cover}
+.imgprev.on img{display:block}
+.imgprev.on span{display:none}
+.imgprev.bad{border-color:var(--red)}
+.imgprev span{font-size:11px;color:var(--mute);text-align:center;padding:4px;line-height:1.4}
+.opp-cell{display:flex;gap:10px;align-items:center;min-width:0}
+.opp-cell .mini{width:44px;height:44px;border-radius:9px;object-fit:cover;flex:none;border:1px solid var(--line);background:rgba(13,27,38,.45)}
+@media(max-width:520px){.imgfield{flex-wrap:wrap}.imgprev{width:100%;height:120px}}
+
 /* ---------- toast ---------- */
 #modal{position:relative;z-index:80}
 #toasts{position:fixed; bottom:16px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; gap:8px; z-index:90; width:min(560px,calc(100vw - 24px))}
@@ -1097,10 +1110,10 @@ function renderOppList() {
       if (can.owner()) acts.push(`<button class="btn sm danger" data-act="del-opp" data-id="${attr(o.id)}">حذف</button>`);
       const who = profs[o.created_by];
       return `<tr>
-        <td data-l="الفرصة"><div style="min-width:0">
+        <td data-l="الفرصة"><div class="opp-cell">${o.image_url ? `<img class="mini" src="${attr(o.image_url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<div style="min-width:0">
           <div class="t-title">${esc(o.title)}</div>
           <div class="t-sub">${esc(o.organizer || "—")}${o.review_note ? ` · <span class="red">مرجّعة: ${esc(o.review_note)}</span>` : ""}</div>
-        </div></td>
+        </div></div></td>
         <td data-l="التصنيف"><span class="tag">${esc(o.category || "—")}</span></td>
         <td data-l="آخر موعد">${deadlineBadge(o.deadline, true)}</td>
         <td data-l="الحالة"><span class="badge ${S.c}">${esc(S.l)}</span></td>
@@ -1155,8 +1168,12 @@ function oppForm(o) {
       <div class="field"><label for="f_link">رابط التقديم</label>
         <input class="inp mono" id="f_link" value="${attr(x.link || "")}" placeholder="https://…" spellcheck="false"></div>
 
-      <div class="field"><label for="f_img">صورة الفرصة (رابط)</label>
-        <input class="inp mono" id="f_img" value="${attr(x.image_url || "")}" placeholder="https://…" spellcheck="false"></div>
+      <div class="field span2"><label for="f_img">صورة الفرصة (رابط) — اختياري</label>
+        <div class="imgfield">
+          <input class="inp mono" id="f_img" value="${attr(x.image_url || "")}" placeholder="https://…" spellcheck="false">
+          <div class="imgprev" id="f_img_prev"><img alt="" decoding="async"><span>معاينة الصورة</span></div>
+        </div>
+        <div class="hint">رابط مباشر للصورة يبدأ بـ https. لو سيبتيها فاضية، الكارت بيظهر بالأيقونة زي دلوقتي.</div></div>
     </div>
 
     <div id="opp-err"></div>
@@ -1969,9 +1986,27 @@ function bindOppForm(existing) {
       toast(existing ? "الفرصة اتحفظت" : (sendReview ? "الفرصة اتبعتت للمراجعة" : "الفرصة اتضافت كمسودة"), "ok");
       await paint(); refreshCounts();
     } catch (e2) {
-      err.innerHTML = `<div class="note bad" style="margin-top:10px">${esc(errText(e2))}</div>`;
+      const msg = errText(e2);
+      const noImgCol = /image_url/i.test(msg) && /(column|PGRST204|42703)/i.test(msg);
+      err.innerHTML = `<div class="note bad" style="margin-top:10px">${esc(noImgCol
+        ? "عمود صورة الفرصة لسه مش موجود في الداتابيز. شغّلي سطر الـ SQL بتاع العمود الأول، أو امسحي رابط الصورة واحفظي."
+        : msg)}</div>`;
     }
   });
+  const imgIn = $("#f_img"), prev = $("#f_img_prev");
+  if (imgIn && prev) {
+    const pic = prev.querySelector("img"), cap = prev.querySelector("span");
+    const upd = () => {
+      const v = (imgIn.value || "").trim();
+      prev.classList.remove("on", "bad");
+      if (!/^https?:\/\//i.test(v)) { pic.removeAttribute("src"); if (cap) cap.textContent = "معاينة الصورة"; return; }
+      pic.onload = () => prev.classList.add("on");
+      pic.onerror = () => { prev.classList.remove("on"); prev.classList.add("bad"); if (cap) cap.textContent = "الرابط مش صورة"; };
+      pic.src = v;
+    };
+    imgIn.addEventListener("input", upd);
+    upd();
+  }
 }
 
 function returnModal(o) {
