@@ -1,0 +1,2276 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة إدارة طَليعة | TALI'A</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D1B26'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23E0B85A'%3E%D8%B7%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D1B26; --navy:#1B2C3B; --card:#21323F; --line:#344857;
+  --ink:#E6EDF3; --mute:#B7C4D0; --gold:#E0B85A;
+  --red:#E4695E; --green:#5FBF8F; --blue:#7BA7CC;
+  --r:12px; --gap:16px;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  font-size:15px; line-height:1.7; direction:rtl;
+  min-height:100vh; overflow-x:hidden;
+}
+a{color:var(--gold); text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0; font-weight:700; line-height:1.4}
+p{margin:0}
+button{font-family:inherit; font-size:inherit; cursor:pointer}
+input,select,textarea{font-family:inherit; font-size:15px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- generic ---------- */
+.muted{color:var(--mute)}
+.tiny{font-size:12.5px}
+.small{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; direction:ltr; unicode-bidi:embed}
+.nowrap{white-space:nowrap}
+.hide{display:none !important}
+.center{text-align:center}
+.spread{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.stack{display:flex; flex-direction:column; gap:10px}
+.grow{flex:1; min-width:0}
+.sep{height:1px;background:var(--line);border:0;margin:14px 0}
+.gold{color:var(--gold)}
+.red{color:var(--red)}
+.green{color:var(--green)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:8px 14px; border-radius:9px; border:1px solid var(--line);
+  background:transparent; color:var(--ink); font-weight:600; font-size:13.5px;
+  transition:border-color .12s ease, color .12s ease; white-space:nowrap;
+}
+.btn:hover{border-color:var(--gold)}
+.btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn:disabled:hover{border-color:var(--line)}
+.btn.gold{background:var(--gold); border-color:var(--gold); color:#0D1B26}
+.btn.gold:hover{border-color:var(--ink)}
+.btn.danger{color:var(--red); border-color:#5a3630}
+.btn.danger:hover{border-color:var(--red)}
+.btn.sm{padding:5px 10px; font-size:12.5px; border-radius:8px}
+.btn.ghost{border-color:transparent; color:var(--mute)}
+.btn.ghost:hover{border-color:var(--line); color:var(--ink)}
+.btn.wide{width:100%}
+
+/* ---------- inputs ---------- */
+.field{display:flex; flex-direction:column; gap:6px}
+.field > label{font-size:12.5px; color:var(--mute); font-weight:600}
+.field .hint{font-size:11.5px; color:var(--mute); opacity:.85}
+.inp, select.inp, textarea.inp{
+  width:100%; padding:9px 12px; border-radius:9px; border:1px solid var(--line);
+  background:var(--navy); color:var(--ink); outline:none; transition:border-color .12s ease;
+}
+.inp::placeholder{color:#7d8f9d}
+.inp:focus{border-color:var(--gold)}
+textarea.inp{resize:vertical; min-height:80px; line-height:1.6}
+select.inp{appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%); background-position:calc(0% + 14px) calc(50% + 2px),calc(0% + 19px) calc(50% + 2px); background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-left:34px}
+input[type=date].inp{color-scheme:dark}
+.check{display:flex; align-items:flex-start; gap:8px; font-size:13.5px}
+.check input{margin-top:4px; accent-color:var(--gold)}
+
+/* ---------- cards ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px}
+.card.pad0{padding:0; overflow:hidden}
+.card h3{font-size:15.5px}
+.card .card-h{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap}
+
+/* ---------- badges ---------- */
+.badge{display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:600; border:1px solid var(--line); color:var(--mute); white-space:nowrap}
+.badge.green{color:var(--green); border-color:#2f5a48; background:rgba(95,191,143,.08)}
+.badge.gold{color:var(--gold); border-color:#5c4c26; background:rgba(224,184,90,.08)}
+.badge.blue{color:var(--blue); border-color:#33506a; background:rgba(123,167,204,.08)}
+.badge.red{color:var(--red); border-color:#5a3630; background:rgba(228,105,94,.08)}
+.badge.dim{color:#8b9aa6; border-color:#2c3b48}
+.role{display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:700; border:1px solid var(--line); color:var(--gold)}
+
+/* ---------- shell ---------- */
+#app{display:none}
+.app{display:grid; grid-template-columns:262px minmax(0,1fr); min-height:100vh}
+.side{
+  background:var(--navy); border-left:1px solid var(--line);
+  display:flex; flex-direction:column; position:sticky; top:0; height:100vh;
+}
+.side .brand{display:flex; align-items:center; gap:10px; padding:18px 16px 14px; border-bottom:1px solid var(--line)}
+.side .brand img{width:38px; height:38px; border-radius:9px; object-fit:cover; border:1px solid var(--line)}
+.side .brand .name{font-size:15px; font-weight:900; letter-spacing:.2px}
+.side .brand .sub{font-size:11.5px; color:var(--mute)}
+.nav{padding:10px 8px; display:flex; flex-direction:column; gap:2px; overflow-y:auto; flex:1}
+.nav a{
+  display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:9px;
+  color:var(--mute); font-size:13.5px; font-weight:600; border:1px solid transparent; text-decoration:none;
+}
+.nav a:hover{color:var(--ink); border-color:var(--line); text-decoration:none}
+.nav a.on{color:var(--gold); border-color:var(--line); background:rgba(224,184,90,.06)}
+.nav a .ic{width:18px; text-align:center; font-size:15px; opacity:.9}
+.nav a .cnt{margin-inline-start:auto; font-size:11px; color:var(--mute); border:1px solid var(--line); border-radius:999px; padding:0 7px}
+.nav .sec{font-size:10.5px; color:#7d8f9d; padding:12px 12px 4px; letter-spacing:.4px}
+.side .me{border-top:1px solid var(--line); padding:12px 14px; display:flex; flex-direction:column; gap:8px}
+.side .me .em{font-size:12px; color:var(--mute); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; direction:ltr; text-align:right}
+
+.main{min-width:0; display:flex; flex-direction:column}
+.topbar{
+  display:none; align-items:center; gap:10px; padding:10px 14px;
+  border-bottom:1px solid var(--line); background:var(--navy); position:sticky; top:0; z-index:30;
+}
+.topbar img{width:30px;height:30px;border-radius:8px;border:1px solid var(--line)}
+.topbar .tt{font-size:14px; font-weight:800}
+.topbar .burger{margin-inline-start:auto}
+.content{padding:22px 24px 60px; max-width:1320px; width:100%}
+.page-h{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:18px; flex-wrap:wrap}
+.page-h h1{font-size:21px}
+.page-h .sub{color:var(--mute); font-size:13px; margin-top:2px}
+
+/* ---------- stats ---------- */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:12px; margin-bottom:16px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:13px 14px}
+.stat .k{font-size:12px; color:var(--mute)}
+.stat .v{font-size:26px; font-weight:900; line-height:1.25; margin-top:2px}
+.stat .f{font-size:11.5px; color:var(--mute)}
+.cols{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:16px; align-items:start}
+
+/* ---------- bars ---------- */
+.bars{display:flex; flex-direction:column; gap:9px}
+.bar-row{display:grid; grid-template-columns:96px minmax(0,1fr) 34px; gap:10px; align-items:center; font-size:12.5px}
+.bar{height:8px; background:#182836; border-radius:999px; overflow:hidden; border:1px solid var(--line)}
+.bar > i{display:block; height:100%; background:var(--gold); border-radius:999px}
+
+/* ---------- table ---------- */
+.tbl-wrap{width:100%}
+table.tbl{width:100%; border-collapse:collapse; font-size:13.5px}
+table.tbl th{
+  text-align:right; font-size:11.5px; color:var(--mute); font-weight:700;
+  padding:10px 12px; border-bottom:1px solid var(--line); background:rgba(13,27,38,.35); white-space:nowrap;
+}
+table.tbl td{padding:10px 12px; border-bottom:1px solid rgba(52,72,87,.6); vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl tbody tr:hover{background:rgba(255,255,255,.015)}
+.t-title{font-weight:700}
+.t-sub{font-size:11.5px; color:var(--mute)}
+.cell-actions{display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap}
+
+/* ---------- empty / loading ---------- */
+.empty{border:1px dashed var(--line); border-radius:var(--r); padding:28px 18px; text-align:center; color:var(--mute)}
+.empty .big{font-size:26px; margin-bottom:6px}
+.skel{height:14px; background:linear-gradient(90deg,#1d2f3c,#263845,#1d2f3c); border-radius:6px; animation:sk 1.1s infinite}
+@keyframes sk{0%{opacity:.6}50%{opacity:1}100%{opacity:.6}}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed; inset:0; background:rgba(5,12,18,.72); display:flex; align-items:center; justify-content:center; padding:18px; z-index:60}
+.overlay.bottom{align-items:flex-end; padding:0}
+.sheet{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  width:100%; max-width:760px; max-height:90vh; overflow:auto; padding:18px;
+}
+.overlay.bottom .sheet{border-radius:16px 16px 0 0; max-height:92vh; padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.sheet-h{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px}
+.sheet-h h3{font-size:16.5px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.span2{grid-column:1/-1}
+
+/* ---------- toast ---------- */
+#modal{position:relative;z-index:80}
+#toasts{position:fixed; bottom:16px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; gap:8px; z-index:90; width:min(560px,calc(100vw - 24px))}
+.toast{
+  background:var(--navy); border:1px solid var(--line); border-radius:11px; padding:11px 14px;
+  font-size:13.5px; color:var(--ink); display:flex; gap:9px; align-items:flex-start;
+}
+.toast .x{margin-inline-start:auto; background:none;border:0;color:var(--mute);font-size:16px;line-height:1}
+.toast.err{border-color:#5a3630}
+.toast.err .ic{color:var(--red)}
+.toast.ok{border-color:#2f5a48}
+.toast.ok .ic{color:var(--green)}
+.toast .ic{font-size:15px; line-height:1.5}
+.toast .tx{flex:1; min-width:0; word-break:break-word}
+
+/* ---------- auth / setup screens ---------- */
+.gate{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:22px}
+.gate .box{width:100%; max-width:470px}
+.gate .brand{display:flex; align-items:center; gap:12px; margin-bottom:20px}
+.gate .brand img{width:52px;height:52px;border-radius:12px;border:1px solid var(--line); object-fit:cover}
+.gate .brand .name{font-size:19px; font-weight:900}
+.gate .brand .sub{font-size:12px; color:var(--mute)}
+.gate .card{padding:20px}
+.note{background:rgba(224,184,90,.06); border:1px solid #5c4c26; border-radius:10px; padding:11px 13px; font-size:12.5px; color:#e8dcc0; line-height:1.75}
+.note.bad{background:rgba(228,105,94,.07); border-color:#5a3630; color:#f0cfcb}
+.note.ok{background:rgba(95,191,143,.07); border-color:#2f5a48; color:#d3ece0}
+.note b{color:var(--ink)}
+
+/* ---------- misc views ---------- */
+.opp-card{border:1px solid var(--line); border-radius:11px; padding:13px 14px; background:rgba(13,27,38,.25)}
+.opp-card + .opp-card{margin-top:10px}
+.kv{display:grid; grid-template-columns:112px minmax(0,1fr); gap:6px 10px; font-size:13px}
+.kv .k{color:var(--mute)}
+.team-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+.team-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px; display:flex; flex-direction:column; gap:8px}
+.team-card:hover{border-color:var(--gold)}
+.team-card .nm{font-weight:800; font-size:14.5px}
+.team-card .btn{margin-top:auto}
+.perm-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid rgba(52,72,87,.6); font-size:13.5px}
+.perm-row:last-child{border-bottom:0}
+.switch{position:relative; width:42px; height:24px; border-radius:999px; border:1px solid var(--line); background:var(--navy); flex:none}
+.switch i{position:absolute; top:2px; inset-inline-start:2px; width:18px; height:18px; border-radius:50%; background:#5b6b78; transition:.15s}
+.switch.on{border-color:var(--gold); background:rgba(224,184,90,.15)}
+.switch.on i{background:var(--gold); inset-inline-start:20px}
+.diag{display:flex; flex-direction:column; gap:6px}
+.diag .d{display:flex; gap:8px; align-items:flex-start; font-size:13px; border-bottom:1px solid rgba(52,72,87,.5); padding:7px 0}
+.diag .d:last-child{border-bottom:0}
+.diag .d .s{width:18px; flex:none; text-align:center}
+.tag{display:inline-block; border:1px solid var(--line); border-radius:7px; padding:1px 7px; font-size:11.5px; color:var(--mute)}
+.filters{display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; margin-bottom:12px}
+.filters .field{min-width:150px}
+.filters .field.grow{min-width:200px}
+.mobile-only{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:14.5px}
+  .app{grid-template-columns:1fr}
+  .side{
+    position:fixed; top:0; bottom:0; right:0; left:auto; width:274px; height:100vh; z-index:70;
+    transform:translateX(100%); transition:transform .18s ease; box-shadow:none;
+  }
+  .side.open{transform:translateX(0)}
+  .topbar{display:flex}
+  .content{padding:16px 14px 70px}
+  .page-h h1{font-size:19px}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(136px,1fr)); gap:10px}
+  .stat .v{font-size:22px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .mobile-only{display:block}
+  .desktop-only{display:none}
+  .scrim{position:fixed; inset:0; background:rgba(5,12,18,.6); z-index:65}
+  /* tables become stacked cards */
+  table.tbl thead{display:none}
+  table.tbl, table.tbl tbody, table.tbl tr, table.tbl td{display:block; width:100%}
+  table.tbl tr{border:1px solid var(--line); border-radius:11px; margin-bottom:10px; padding:8px 12px; background:rgba(13,27,38,.25)}
+  table.tbl tr:last-child{margin-bottom:0}
+  table.tbl td{border:0; padding:5px 0; display:flex; gap:10px; align-items:flex-start; justify-content:space-between; text-align:left}
+  table.tbl td::before{content:attr(data-l); color:var(--mute); font-size:11.5px; font-weight:600; flex:none; padding-top:2px; text-align:right}
+  table.tbl td.cell-actions{justify-content:flex-start; padding-top:9px; border-top:1px solid rgba(52,72,87,.6); margin-top:6px}
+  table.tbl td.cell-actions::before{display:none}
+  table.tbl td .t-title, table.tbl td .t-sub{text-align:right}
+  .sheet{padding:15px}
+  .kv{grid-template-columns:96px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+
+<div id="gate"></div>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toasts"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+
+/* =====================================================================
+   لوحة إدارة طَليعة | TALI'A
+   صفحة واحدة، من غير أي build. بتتكلم مع مشروع Supabase بتاعك مباشرة
+   بالمفتاح العام (Publishable / anon) — والصلاحيات بتتنفذ في الداتابيز
+   نفسها بـ Row Level Security، مش بإخفاء الأزرار.
+   ===================================================================== */
+
+const CFG_KEY = "talia.admin.connection.v1";
+const LOGO = "data:image/jpeg;base64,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thQfXkmvxH/UTPPa+y+rP10t9597/rDl/Jz+1X6nsOu67pfhvw/c61rF0ttZ267ndjyfRVHdj0Ar4a8aeKLvxl451DxFdgobmT93ETnyoxwifgAPxzV/xx8R/E3j7UFl1q5VLWI5gsoAVii98d29zzXJV+18C8F/2FCWIxDTrSVtNkuy/U+D4gz3+0JKnS0gvxCiiiv0M+ZCiiigAooooAKKKKACiiigAooooAKKKKACnxSyQzpNExV0OVI7GmUUmrqzC9tjuAYPEXh/nCuev+w4/p/Q1xUsbwzvDKu10O1h6GtHQdR+wamFc4hlwr+3oa0vFOncrqMS+iy4/Q/0/KvJoP6pX9i/hlsdtT99T51utzmaKKK9c4gooooAKKKKACpbaB7q8it4/vSMFHtUVdL4Ustzy37jp+7j+vc/0rnxVf2FJzNaNP2k1E0NWuI9H8PrbW5w7L5UfqB3P+fWuKrT16++3aw5RsxRfu0/DqfzrMrHL6DpUry3erLxNTnnZbIKKKK7jnCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACu00W5TVdCe0ufmZF8p89SvY/59K4utHRL77Dq8bscRv8AI/0Pf8DXFj6HtaV47rVHRhqnJPXZlS7t3tL6W2k+9G2M+vvUNdP4rsuIr9B/0zkx+h/pXMVphK/tqSn1Ir0/ZzcQooorpMgooooAUAswVRkk4A9a7W5YaJ4V8tDiRU2A+rnqf51zvh61+1a5GWGUiHmH8On61e8WXW+8hs1PEa72Huen6fzrysX+/wARCh0WrO2j+7pSqddjnaKKK9U4gooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAor0/wCE/wAIr7x7fLqmo+ZaaBDJh5cYa5I6pH/Vu31qb4tfB+88DXb6xpAkuvD8r8N1e0J6I/qPRvwPNfPPinLVmH9mOqvafhftfv5Hp/2Rivq31rk93+tfQ8qooor6E8wKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA7axdda8LGGQ5faYmJ/vDof5VxTKySMjjDKcEehrf8KXXl6hLaMfllXcv+8P8A638qreI7X7Nrjuq4SYeYPr0P615WF/cYmdHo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";
+
+const ROLE_LABEL = { owner: "مالكة", editor: "محرر", reviewer: "مراجع" };
+const ROLE_DESC = {
+  owner: "كل حاجة: المحتوى، النشر، الحذف، المستخدمين، الفرق، الإعدادات",
+  editor: "يضيف ويعدّل الفرص ويبعتلهم للمراجعة، ومن غير نشر",
+  reviewer: "يراجع الفرص وينشرها أو يرجّعها، ومن غير تعديل المحتوى"
+};
+
+const OPP_STATUS = {
+  draft:     { l: "مسودة",         c: "dim"  },
+  in_review: { l: "قيد المراجعة",  c: "blue" },
+  published: { l: "منشورة",        c: "green"},
+  closed:    { l: "مغلقة",         c: "gold" },
+  archived:  { l: "مؤرشفة",        c: "dim"  },
+  rejected:  { l: "مرفوضة",        c: "red"  }
+};
+const APP_STATUS = {
+  new:       { l: "جديد",              c: "blue" },
+  in_review: { l: "قيد المراجعة",      c: "gold" },
+  interview: { l: "يحتاج مقابلة",      c: "gold" },
+  accepted:  { l: "مقبول",             c: "green"},
+  rejected:  { l: "غير مقبول حاليًا",  c: "red"  }
+};
+const TASK_STATUS = { todo: "للتنفيذ", doing: "قيد التنفيذ", done: "خلصت" };
+const CAPS = {
+  add_opportunities:   "إضافة فرص",
+  edit_opportunities:  "تعديل الفرص",
+  review_applications: "مراجعة الطلبات",
+  manage_tasks:        "إدارة المهام"
+};
+const GOVS = ["القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","المنوفية","القليوبية","البحيرة","الغربية","بورسعيد","دمياط","الإسماعيلية","السويس","كفر الشيخ","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح","شمال سيناء","جنوب سيناء"];
+
+const st = {
+  client: null, cfg: null, session: null, me: null, role: null,
+  route: "dashboard", param: null, cats: ["منح","كورسات","تطوع","مسابقات"],
+  platform: { name: "طَليعة | TALI'A" }, profiles: {}, diag: null, cache: {}
+};
+
+/* ---------------- helpers ---------------- */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+function esc(v) {
+  return String(v === null || v === undefined ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function attr(v) { return esc(v); }
+
+function fmtDate(v) {
+  if (!v) return "—";
+  const d = new Date(v.length <= 10 ? v + "T00:00:00" : v);
+  if (isNaN(d)) return "—";
+  return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+}
+function fmtDateTime(v) {
+  if (!v) return "—";
+  const d = new Date(v);
+  if (isNaN(d)) return "—";
+  return d.toLocaleString("ar-EG", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+function daysTo(dateStr) {
+  if (!dateStr) return null;
+  const p = String(dateStr).slice(0, 10).split("-").map(Number);
+  if (!p[0]) return null;
+  const target = new Date(p[0], p[1] - 1, p[2], 23, 59, 59);
+  return Math.ceil((target - new Date()) / 86400000);
+}
+function deadlineBadge(dateStr, withDate) {
+  const n = daysTo(dateStr);
+  const head = withDate && dateStr ? `<div class="t-sub">${esc(fmtDate(dateStr))}</div>` : "";
+  if (n === null) return `<span class="muted tiny">مفيش موعد محدد</span>${head}`;
+  if (n < 0) return `<span class="badge red">انتهى الموعد</span>${head}`;
+  if (n === 0) return `<span class="badge gold">آخر يوم</span>${head}`;
+  if (n <= 14) return `<span class="badge gold">فاضل ${n} يوم</span>${head}`;
+  return `<span class="badge">فاضل ${n} يوم</span>${head}`;
+}
+function nf(n) { return Number(n || 0).toLocaleString("ar-EG"); }
+function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+function toast(msg, kind) {
+  const box = $("#toasts");
+  const el = document.createElement("div");
+  el.className = "toast " + (kind === "err" ? "err" : kind === "ok" ? "ok" : "");
+  el.innerHTML = `<span class="ic">${kind === "err" ? "⚠" : kind === "ok" ? "✓" : "•"}</span>
+    <span class="tx">${esc(msg)}</span><button class="x" aria-label="قفل">×</button>`;
+  el.querySelector(".x").onclick = () => el.remove();
+  box.appendChild(el);
+  setTimeout(() => el.remove(), kind === "err" ? 12000 : 5000);
+}
+
+/* أخطاء الداتابيز بتظهر زي ما هي — عشان تعرفي بالظبط إيه اللي اترفض */
+function errText(e) {
+  if (!e) return "حصل خطأ غير معروف";
+  const m = e.message || e.error_description || String(e);
+  const code = e.code ? ` (${e.code})` : "";
+  if (/row-level security|permission denied/i.test(m)) {
+    return `قاعدة البيانات رفضت العملية${code}: ${m}. ده معناه إن صلاحية حسابك (${ROLE_LABEL[st.role] || "؟"}) مش بتسمح بالحركة دي.`;
+  }
+  if (/JWT|api key|apikey/i.test(m)) {
+    return `مشكلة في مفتاح الاتصال${code}: ${m}. ارجعي للإعدادات وتأكدي من الـ Publishable key.`;
+  }
+  return m + code;
+}
+
+async function q(promise) {
+  const res = await promise;
+  if (!res || res.error) throw res && res.error ? res.error : new Error("مفيش رد من الداتابيز");
+  return res.data;
+}
+
+function errCard(e, retryRoute) {
+  return `<div class="card">
+    <div class="note bad" style="margin-bottom:12px"><b>مقدرتش أجيب البيانات.</b><br>${esc(errText(e))}</div>
+    <p class="small muted">لو الرسالة بتقول إن جدول أو عمود مش موجود، يبقى ملف الإعداد أو ملحق الإعداد لسه ما اتشغّلش على المشروع.</p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" data-act="retry">جرّبي تاني</button>
+      <button class="btn ghost" data-act="go" data-route="settings">الإعدادات والفحص</button>
+    </div>
+  </div>`;
+}
+
+function emptyBox(title, sub, icon) {
+  return `<div class="empty"><div class="big">${icon || "◇"}</div><div style="font-weight:700;color:var(--ink)">${esc(title)}</div>
+    ${sub ? `<div class="small" style="margin-top:4px">${esc(sub)}</div>` : ""}</div>`;
+}
+
+/* ---------------- connection config ---------------- */
+function loadCfg() {
+  try { return JSON.parse(localStorage.getItem(CFG_KEY) || "null"); } catch (e) { return null; }
+}
+function saveCfg(c) { localStorage.setItem(CFG_KEY, JSON.stringify(c)); }
+function clearCfg() { localStorage.removeItem(CFG_KEY); }
+
+function looksLikeSecret(k) {
+  return /service_role|sb_secret_|secret_/i.test(String(k || ""));
+}
+
+async function makeClient(url, key) {
+  if (!window.supabase || !window.supabase.createClient) {
+    throw new Error("مكتبة Supabase مش اتحمّلت — الصفحة محتاجة إنترنت عشان تحمّلها من الـ CDN.");
+  }
+  return window.supabase.createClient(url, key, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+  });
+}
+
+/* ---------------- gate: setup ---------------- */
+function renderSetup(prefill, message) {
+  const p = prefill || st.cfg || {};
+  $("#app").style.display = "none";
+  const gate = $("#gate");
+  gate.style.display = "block";
+  gate.innerHTML = `
+  <div class="gate"><div class="box">
+    <div class="brand">
+      <img src="${LOGO}" alt="شعار طَليعة">
+      <div><div class="name">طَليعة | TALI'A</div><div class="sub">لوحة الإدارة</div></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:6px">الربط بمشروعك</h3>
+      <p class="small muted" style="margin-bottom:14px">مرة واحدة بس. البيانات بتتخزن في المتصفح ده لوحده، ومش بتتبعت لأي حد.</p>
+
+      ${message ? `<div class="note bad" style="margin-bottom:14px">${esc(message)}</div>` : ""}
+
+      <form id="setup-form" class="stack">
+        <div class="field">
+          <label for="su">Project URL</label>
+          <input class="inp mono" id="su" placeholder="https://xxxxxxxx.supabase.co" value="${attr(p.url || "")}" autocomplete="off" spellcheck="false">
+          <div class="hint">Supabase ← Project Settings ← Data API ← Project URL</div>
+        </div>
+        <div class="field">
+          <label for="sk">Publishable key</label>
+          <input class="inp mono" id="sk" placeholder="sb_publishable_… أو eyJ… (anon)" value="${attr(p.key || "")}" autocomplete="off" spellcheck="false">
+          <div class="hint">Project Settings ← API Keys ← Publishable key (أو الـ anon key القديم)</div>
+        </div>
+
+        <div class="note" style="margin-top:4px">
+          <b>عمرك ما تحطي مفتاح service_role أو secret هنا.</b>
+          المفتاح اللي في الصفحة دي أي حد يفتحها بيشوفه. الـ Publishable key معمول عشان ده بالظبط:
+          بيخضع لصلاحيات الداتابيز (RLS). أما service_role فبيتخطى كل الصلاحيات — لو حد أخده
+          يقدر يقرا ويكتب ويمسح كل حاجة في مشروعك. الصفحة دي بترفض تقبله أصلًا.
+        </div>
+
+        <button class="btn gold wide" type="submit" id="su-go">اتصال</button>
+      </form>
+      <div id="su-err"></div>
+    </div>
+
+    <p class="tiny muted center" style="margin-top:14px">الإصدار ده بيتكلم مع مشروعك مباشرة. مفيش سيرفر في النص، ومفيش أي بيانات بتعدي عليّ.</p>
+  </div></div>`;
+
+  $("#setup-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const btn = $("#su-go"), err = $("#su-err");
+    let url = $("#su").value.trim().replace(/\/+$/, "");
+    const key = $("#sk").value.trim();
+    err.innerHTML = "";
+
+    if (!/^https?:\/\//i.test(url)) return (err.innerHTML = `<div class="note bad" style="margin-top:12px">الرابط لازم يبدأ بـ https://</div>`);
+    if (key.length < 20) return (err.innerHTML = `<div class="note bad" style="margin-top:12px">ده مش شكل مفتاح. انسخي الـ Publishable key كامل.</div>`);
+    if (looksLikeSecret(key)) {
+      return (err.innerHTML = `<div class="note bad" style="margin-top:12px"><b>المفتاح ده سري (service_role / secret).</b> مش هينفع يتحط في صفحة على النت. هاتي الـ Publishable key من Project Settings ← API Keys.</div>`);
+    }
+
+    btn.disabled = true; btn.textContent = "بجرّب الاتصال…";
+    try {
+      const client = await makeClient(url, key);
+      const { error } = await client.from("teams").select("name").limit(1);
+      if (error) throw error;
+      saveCfg({ url, key });
+      st.cfg = { url, key };
+      st.client = client;
+      renderLogin();
+    } catch (e) {
+      const m = e.message || String(e);
+      let extra = "";
+      if (/relation|does not exist|42P01/i.test(m)) {
+        extra = " — الجداول لسه مش موجودة على المشروع. شغّلي ملف الإعداد في SQL Editor الأول.";
+      } else if (/Invalid API key|apikey|401|403/i.test(m)) {
+        extra = " — المفتاح أو الرابط مش مظبوط.";
+      } else if (/fetch|network|Failed/i.test(m)) {
+        extra = " — مقدرتش أوصل للمشروع. اتأكدي من الرابط والإنترنت.";
+      }
+      err.innerHTML = `<div class="note bad" style="margin-top:12px"><b>الاتصال فشل.</b><br>${esc(m + extra)}</div>`;
+      btn.disabled = false; btn.textContent = "اتصال";
+    }
+  });
+}
+
+/* ---------------- gate: login ---------------- */
+function renderLogin(message) {
+  $("#app").style.display = "none";
+  const gate = $("#gate");
+  gate.style.display = "block";
+  gate.innerHTML = `
+  <div class="gate"><div class="box">
+    <div class="brand">
+      <img src="${LOGO}" alt="شعار طَليعة">
+      <div><div class="name">طَليعة | TALI'A</div><div class="sub">لوحة الإدارة</div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px">تسجيل الدخول</h3>
+      ${message ? `<div class="note bad" style="margin-bottom:14px">${esc(message)}</div>` : ""}
+      <form id="login-form" class="stack">
+        <div class="field">
+          <label for="em">الإيميل</label>
+          <input class="inp mono" id="em" type="email" autocomplete="username" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="pw">كلمة السر</label>
+          <input class="inp mono" id="pw" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn gold wide" type="submit" id="lg-go">دخول</button>
+      </form>
+      <div id="lg-err"></div>
+      <hr class="sep">
+      <p class="tiny muted">مفيش تسجيل حساب جديد من هنا — الحسابات بتتعمل من Supabase ← Authentication ← Users، والمالكة هي اللي بتدي الصلاحيات من شاشة المستخدمين.
+      لو نسيتي كلمة السر، بتتغير من نفس المكان في Supabase.</p>
+      <p class="tiny muted" style="margin-top:8px">المشروع: <span class="mono">${esc((st.cfg && st.cfg.url) || "")}</span>
+        · <button class="btn ghost sm" id="lg-cfg" type="button">تغيير الاتصال</button></p>
+    </div>
+  </div></div>`;
+
+  $("#lg-cfg").onclick = () => { clearCfg(); st.cfg = null; st.client = null; renderSetup(null, "الاتصال اتشال. حطي بيانات المشروع تاني."); };
+
+  $("#login-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const btn = $("#lg-go"), err = $("#lg-err");
+    btn.disabled = true; btn.textContent = "بدخل…";
+    err.innerHTML = "";
+    try {
+      const { data, error } = await st.client.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+      if (error) throw error;
+      st.session = data.session;
+      await startApp();
+    } catch (e) {
+      const m = e.message || String(e);
+      const nice = /invalid login credentials/i.test(m) ? "الإيميل أو كلمة السر غلط."
+        : /email not confirmed/i.test(m) ? "الإيميل ده لسه ما اتأكدش."
+        : /rate|too many/i.test(m) ? "محاولات كتير. استني شوية وجرّبي تاني."
+        : m;
+      err.innerHTML = `<div class="note bad" style="margin-top:12px">${esc(nice)}</div>`;
+      btn.disabled = false; btn.textContent = "دخول";
+    }
+  });
+}
+
+/* ---------------- gate: no profile row ---------------- */
+function renderNoProfile(email) {
+  $("#app").style.display = "none";
+  const gate = $("#gate");
+  gate.style.display = "block";
+  const sql = `insert into public.profiles (id, email, role)\nselect id, email, 'owner' from auth.users where email = '${email || "ايميلك"}';\n\n-- لو الصف موجود بصلاحية reviewer:\nupdate public.profiles set role = 'owner' where email = '${email || "ايميلك"}';`;
+  gate.innerHTML = `
+  <div class="gate"><div class="box">
+    <div class="brand">
+      <img src="${LOGO}" alt="شعار طَليعة">
+      <div><div class="name">طَليعة | TALI'A</div><div class="sub">لوحة الإدارة</div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">حسابك دخل، بس مالوش صلاحية لسه</h3>
+      <p class="small muted">الدخول نجح، لكن مفيش صف لحسابك في جدول <span class="mono">profiles</span> — والصلاحيات كلها بتتقرأ من هناك. ده بيحصل لو تريجر إنشاء الحساب ما اشتغلش وقت ما عملتي الحساب.</p>
+      <div class="note" style="margin:12px 0">
+        شغّلي السطر ده مرة واحدة في SQL Editor في مشروعك (وهو موجود في آخر ملف الإعداد كمان):
+        <pre class="mono" style="white-space:pre-wrap; margin:8px 0 0; font-size:11.5px; line-height:1.6">${esc(sql)}</pre>
+        <button class="btn sm" id="np-copy" style="margin-top:8px">انسخي الكود</button>
+      </div>
+      <div class="row">
+        <button class="btn gold" id="np-retry">جرّبي تاني</button>
+        <button class="btn ghost" id="np-out">خروج</button>
+      </div>
+    </div>
+  </div></div>`;
+  $("#np-copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(sql); toast("الكود اتنسخ", "ok"); }
+    catch (e) { toast("مقدرتش أنسخ، اعملي تحديد يدوي", "err"); }
+  };
+  $("#np-retry").onclick = () => startApp();
+  $("#np-out").onclick = async () => { await st.client.auth.signOut(); st.session = null; renderLogin(); };
+}
+
+
+/* =====================================================================
+   الصلاحيات في الواجهة — نفس قواعد الداتابيز، عشان الأزرار متوعدش بحاجة
+   الداتابيز هترفضها. ولو حصل اختلاف، الخطأ الحقيقي هو اللي بيظهر.
+   ===================================================================== */
+const can = {
+  editOpps: () => st.role === "owner" || st.role === "editor",
+  publish:  () => st.role === "owner" || st.role === "reviewer",
+  decideApps: () => !!st.role,
+  owner:    () => st.role === "owner"
+};
+
+/* =====================================================================
+   الإقلاع
+   ===================================================================== */
+async function boot() {
+  st.cfg = loadCfg();
+  if (!st.cfg) return renderSetup();
+  try {
+    st.client = await makeClient(st.cfg.url, st.cfg.key);
+  } catch (e) {
+    return renderSetup(null, e.message);
+  }
+  try {
+    const { data } = await st.client.auth.getSession();
+    st.session = (data && data.session) || null;
+  } catch (e) { st.session = null; }
+
+  try {
+    st.client.auth.onAuthStateChange((ev) => {
+      if (ev === "SIGNED_OUT" && st.me) {
+        st.me = null; st.role = null;
+        renderLogin();
+      }
+    });
+  } catch (e) { /* مش أساسي */ }
+
+  if (!st.session) return renderLogin();
+  await startApp();
+}
+
+async function startApp() {
+  if (!st.client) return renderSetup();
+  if (!st.session) {
+    const { data } = await st.client.auth.getSession();
+    st.session = (data && data.session) || null;
+    if (!st.session) return renderLogin();
+  }
+  $("#gate").style.display = "none";
+  $("#gate").innerHTML = "";
+  const app = $("#app");
+  app.style.display = "block";
+  app.innerHTML = `<div class="gate"><div class="box"><div class="card"><div class="skel" style="width:60%;margin-bottom:10px"></div><div class="skel" style="width:90%"></div></div></div></div>`;
+
+  let prof;
+  try {
+    prof = await q(st.client.from("profiles").select("*").eq("id", st.session.user.id).maybeSingle());
+  } catch (e) {
+    app.innerHTML = `<div class="gate"><div class="box"><div class="card">
+      <h3 style="margin-bottom:10px">مقدرتش أقرأ الحساب</h3>
+      <div class="note bad">${esc(errText(e))}</div>
+      <p class="small muted" style="margin-top:10px">غالبًا ملف الإعداد لسه ما اتشغّلش على المشروع (جدول profiles مش موجود).</p>
+      <div class="row" style="margin-top:12px"><button class="btn" data-act="retry-boot">جرّبي تاني</button>
+      <button class="btn ghost" data-act="reset-cfg">تغيير الاتصال</button></div></div></div></div>`;
+    return;
+  }
+  if (!prof) return renderNoProfile(st.session.user.email);
+
+  st.me = prof;
+  st.role = prof.role || "reviewer";
+  st.cache = {};
+  await loadSettings();
+  renderShell();
+  if (!location.hash) location.hash = "#/dashboard";
+  await paint();
+  refreshCounts();
+}
+
+async function loadSettings() {
+  st.migrationMissing = false;
+  try {
+    const rows = await q(st.client.from("app_settings").select("*"));
+    const cat = rows.find(r => r.key === "categories");
+    const plat = rows.find(r => r.key === "platform");
+    if (cat && Array.isArray(cat.value)) st.cats = cat.value.filter(Boolean);
+    if (plat && plat.value && plat.value.name) st.platform = Object.assign({}, st.platform, plat.value);
+  } catch (e) {
+    st.migrationMissing = true;
+  }
+}
+
+/* =====================================================================
+   الهيكل
+   ===================================================================== */
+const NAV = [
+  { r: "dashboard",    ic: "◧", l: "الرئيسية" },
+  { r: "opportunities",ic: "◈", l: "إدارة الفرص" },
+  { r: "review",       ic: "✓", l: "مراجعة الفرص", cnt: "review" },
+  { r: "applications", ic: "☰", l: "طلبات التطوع", cnt: "apps" },
+  { r: "teams",        ic: "⚑", l: "إدارة الفرق" },
+  { r: "audit",        ic: "≡", l: "سجل التغييرات" },
+  { r: "users",        ic: "☺", l: "المستخدمين والصلاحيات" },
+  { r: "settings",     ic: "⚙", l: "الإعدادات" }
+];
+
+function renderShell() {
+  const app = $("#app");
+  app.style.display = "block";
+  app.innerHTML = `
+  <div class="app">
+    <aside class="side" id="side">
+      <div class="brand">
+        <img src="${LOGO}" alt="شعار طَليعة">
+        <div style="min-width:0">
+          <div class="name">طَليعة | TALI'A</div>
+          <div class="sub">لوحة الإدارة</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        ${NAV.map(n => `<a href="#/${n.r}" data-nav="${n.r}">
+            <span class="ic">${n.ic}</span><span>${n.l}</span>
+            ${n.cnt ? `<span class="cnt" data-cnt="${n.cnt}">0</span>` : ""}
+          </a>`).join("")}
+      </nav>
+      <div class="me">
+        <div class="row" style="justify-content:space-between">
+          <span class="role">${esc(ROLE_LABEL[st.role] || st.role)}</span>
+          <button class="btn ghost sm" data-act="logout">خروج</button>
+        </div>
+        <div class="em" title="${attr(st.me.email || "")}">${esc(st.me.email || st.me.full_name || "")}</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <img src="${LOGO}" alt="">
+        <div class="tt">لوحة طَليعة</div>
+        <button class="btn ghost sm burger" data-act="burger" aria-label="القائمة">☰</button>
+      </div>
+      <div class="content" id="view"></div>
+    </div>
+  </div>`;
+}
+
+function closeSide() {
+  const s = $("#side"); if (s) s.classList.remove("open");
+  const sc = $("#scrim"); if (sc) sc.remove();
+}
+function toggleSide() {
+  const s = $("#side"); if (!s) return;
+  const open = s.classList.toggle("open");
+  if (open) {
+    const sc = document.createElement("div");
+    sc.className = "scrim"; sc.id = "scrim";
+    sc.onclick = closeSide;
+    document.body.appendChild(sc);
+  } else closeSide();
+}
+
+async function refreshCounts() {
+  try {
+    const [rev, apps] = await Promise.all([
+      st.client.from("opportunities").select("id", { count: "exact", head: true }).eq("status", "in_review"),
+      st.client.from("volunteer_applications").select("id", { count: "exact", head: true }).eq("status", "new")
+    ]);
+    const set = (k, n) => { const el = document.querySelector(`[data-cnt="${k}"]`); if (el) { el.textContent = nf(n); el.style.color = n ? "var(--gold)" : ""; } };
+    set("review", rev.count || 0);
+    set("apps", apps.count || 0);
+  } catch (e) { /* الشارات مش أساسية */ }
+}
+
+/* =====================================================================
+   الراوتر
+   ===================================================================== */
+function go(route, param) {
+  location.hash = "#/" + route + (param ? "/" + param : "");
+}
+
+function currentRoute() {
+  const h = String(location.hash || "").replace(/^#\/?/, "");
+  const parts = h.split("/");
+  return { route: parts[0] || "dashboard", param: parts[1] || null };
+}
+
+async function paint() {
+  const { route, param } = currentRoute();
+  st.route = route; st.param = param;
+  $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.nav === route));
+  closeSide();
+  const v = $("#view");
+  if (!v) return;
+  v.innerHTML = `<div class="stack">${[0,1,2].map(() => `<div class="card"><div class="skel" style="width:40%;margin-bottom:10px"></div><div class="skel" style="width:85%"></div></div>`).join("")}</div>`;
+  const fn = VIEWS[route] || VIEWS.dashboard;
+  try {
+    const html = await fn(param);
+    v.innerHTML = (st.migrationMissing ? migBanner() : "") + html;
+    if (route === "opportunities") renderOppList();
+    if (route === "applications") renderAppList();
+    if (route === "audit") renderAuditList();
+  } catch (e) {
+    v.innerHTML = errCard(e);
+  }
+}
+
+function migBanner() {
+  return `<div class="note bad" style="margin-bottom:14px">
+    <b>ملحق الإعداد (talia-migration.sql) لسه ما اتشغّلش على المشروع.</b>
+    الفرص والطلبات شغالين، لكن الفرق والمهام والصلاحيات والإعدادات محتاجينه.
+    شغّليه في SQL Editor مرة واحدة، وبعدها اعملوا تحديث للصفحة.
+  </div>`;
+}
+
+const VIEWS = {};
+
+/* =====================================================================
+   أدوات مشتركة
+   ===================================================================== */
+async function loadProfiles() {
+  if (st.cache.profiles) return st.cache.profiles;
+  const rows = await q(st.client.from("profiles").select("id,email,full_name,role"));
+  const map = {};
+  rows.forEach(r => { map[r.id] = r; });
+  st.cache.profiles = map;
+  return map;
+}
+function personLabel(p) {
+  if (!p) return "—";
+  return p.full_name || p.email || "حساب";
+}
+
+function sheetHead(title, sub) {
+  return `<div class="sheet-h">
+    <div><h3>${esc(title)}</h3>${sub ? `<div class="small muted" style="margin-top:2px">${esc(sub)}</div>` : ""}</div>
+    <button class="btn ghost sm" data-act="modal-close" aria-label="قفل">✕</button>
+  </div>`;
+}
+
+function openModal(inner) {
+  closeSide();
+  document.removeEventListener("keydown", escClose);
+  const bottom = window.innerWidth <= 760;
+  $("#modal").innerHTML = `<div class="overlay ${bottom ? "bottom" : ""}" data-act="modal-bg">
+    <div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
+  const ov = $("#modal .overlay");
+  ov.addEventListener("click", (e) => { if (e.target === ov) closeModal(); });
+  document.addEventListener("keydown", escClose);
+}
+function closeModal() {
+  $("#modal").innerHTML = "";
+  document.removeEventListener("keydown", escClose);
+}
+function escClose(e) { if (e.key === "Escape") closeModal(); }
+
+function confirmBox(title, body, okLabel, okClass) {
+  return new Promise((resolve) => {
+    openModal(`${sheetHead(title)}
+      <div class="small" style="margin-bottom:16px">${body}</div>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn ghost" data-cf="0">إلغاء</button>
+        <button class="btn ${okClass || "gold"}" data-cf="1">${esc(okLabel || "تأكيد")}</button>
+      </div>`);
+    const handler = (e) => {
+      const b = e.target.closest("[data-cf]");
+      if (!b) return;
+      document.removeEventListener("click", handler, true);
+      closeModal();
+      resolve(b.dataset.cf === "1");
+    };
+    setTimeout(() => document.addEventListener("click", handler, true), 0);
+  });
+}
+
+
+/* =====================================================================
+   الرئيسية
+   ===================================================================== */
+VIEWS.dashboard = async function () {
+  const [opps, apps, profs, audit] = await Promise.all([
+    q(st.client.from("opportunities").select("id,title,status,deadline,organizer,location,updated_at,created_by").limit(1000)),
+    q(st.client.from("volunteer_applications").select("id,status,created_at,team").limit(1000)),
+    q(st.client.from("profiles").select("id,email,full_name,role")),
+    q(st.client.from("audit_log").select("*").order("at", { ascending: false }).limit(8))
+  ]);
+
+  const c = { draft: 0, in_review: 0, published: 0, closed: 0, archived: 0 };
+  opps.forEach(o => { c[o.status] = (c[o.status] || 0) + 1; });
+  const a = { new: 0, in_review: 0, interview: 0, accepted: 0, rejected: 0 };
+  apps.forEach(x => { a[x.status] = (a[x.status] || 0) + 1; });
+
+  const upcoming = opps.filter(o => o.status === "published" && o.deadline && daysTo(o.deadline) >= 0)
+    .sort((x, y) => String(x.deadline).localeCompare(String(y.deadline))).slice(0, 5);
+  const overdue = opps.filter(o => o.status === "published" && o.deadline && daysTo(o.deadline) < 0).length;
+
+  const stat = (k, v, f, cls) => `<div class="stat"><div class="k">${esc(k)}</div>
+    <div class="v ${cls || ""}">${nf(v)}</div>${f ? `<div class="f">${esc(f)}</div>` : ""}</div>`;
+
+  const bar = (label, n, total, color) => `<div class="bar-row">
+      <div class="muted">${esc(label)}</div>
+      <div class="bar"><i style="width:${total ? Math.max(2, Math.round(n / total * 100)) : 0}%;${color ? "background:" + color : ""}"></i></div>
+      <div class="center">${nf(n)}</div></div>`;
+
+  const maxOpp = Math.max(1, opps.length);
+
+  return `
+  <div class="page-h">
+    <div><h1>الرئيسية</h1><div class="sub">نظرة على الفرص والطلبات وآخر اللي حصل — بيانات حقيقية من مشروعك</div></div>
+    <div class="row">
+      ${can.editOpps() ? `<button class="btn gold" data-act="new-opp">+ فرصة جديدة</button>` : ""}
+      <button class="btn" data-act="go" data-route="review">مراجعة الفرص${c.in_review ? ` (${nf(c.in_review)})` : ""}</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    ${stat("إجمالي الفرص", opps.length)}
+    ${stat("منشورة", c.published, "ظاهرة للزوار على الموقع", "green")}
+    ${stat("قيد المراجعة", c.in_review, "مستنية قرار", "gold")}
+    ${stat("مغلقة / مؤرشفة", c.closed + c.archived, "التقديم خلص", "")}
+    ${stat("أعضاء المنصة", profs.length, "حسابات ليها صلاحية")}
+    ${stat("طلبات تطوع جديدة", a.new, apps.length + " طلب إجمالًا", "gold")}
+  </div>
+
+  ${overdue ? `<div class="note bad" style="margin-bottom:16px">فيه <b>${nf(overdue)}</b> فرصة منشورة وموعدها عدّى ولسه مفتوحة. قفلها من إدارة الفرص عشان الزوار ما يقدموش على حاجة خلصت.</div>` : ""}
+
+  <div class="cols">
+    <div class="stack">
+      <div class="card">
+        <div class="card-h"><h3>آخر النشاطات</h3>
+          <button class="btn ghost sm" data-act="go" data-route="audit">السجل كله</button></div>
+        ${audit.length ? `<div class="stack">${audit.map(x => `
+          <div class="row" style="align-items:flex-start;border-bottom:1px solid rgba(52,72,87,.5);padding-bottom:8px">
+            <span class="tag">${esc(entityLabel(x.entity))}</span>
+            <div class="grow" style="min-width:0">
+              <div class="small" style="font-weight:600">${esc(x.action || "—")}</div>
+              <div class="tiny muted">${esc(auditDetails(x.details))}</div>
+            </div>
+            <div class="tiny muted nowrap" style="text-align:left">${esc(fmtDateTime(x.at))}<br>${esc(x.actor_email || "—")}</div>
+          </div>`).join("")}</div>` : `<p class="small muted">السجل فاضي لسه.</p>`}
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>مواعيد قريبة</h3>
+          <button class="btn ghost sm" data-act="go" data-route="opportunities">كل الفرص</button></div>
+        ${upcoming.length ? `<div class="stack">${upcoming.map(o => `
+          <div class="spread" style="border-bottom:1px solid rgba(52,72,87,.5);padding-bottom:8px">
+            <div style="min-width:0"><div class="small" style="font-weight:600">${esc(o.title)}</div>
+            <div class="tiny muted">${esc(o.organizer || o.category || "")}</div></div>
+            <div>${deadlineBadge(o.deadline, true)}</div>
+          </div>`).join("")}</div>` : `<p class="small muted">مفيش مواعيد جاية لفرص منشورة.</p>`}
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-h"><h3>الفرص بالحالة</h3></div>
+        <div class="bars">
+          ${bar("منشورة", c.published, maxOpp, "var(--green)")}
+          ${bar("قيد المراجعة", c.in_review, maxOpp, "var(--blue)")}
+          ${bar("مسودة", c.draft, maxOpp)}
+          ${bar("مغلقة", c.closed, maxOpp)}
+          ${bar("مؤرشفة", c.archived, maxOpp)}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>طلبات التطوع</h3>
+          <button class="btn ghost sm" data-act="go" data-route="applications">الطلبات</button></div>
+        <div class="bars">
+          ${bar("جديد", a.new, Math.max(1, apps.length), "var(--blue)")}
+          ${bar("قيد المراجعة", a.in_review, Math.max(1, apps.length))}
+          ${bar("مقابلة", a.interview, Math.max(1, apps.length))}
+          ${bar("مقبول", a.accepted, Math.max(1, apps.length), "var(--green)")}
+          ${bar("مرفوض", a.rejected, Math.max(1, apps.length), "var(--red)")}
+        </div>
+      </div>
+    </div>
+  </div>`;
+};
+
+function entityLabel(e) {
+  return ({
+    opportunities: "فرصة", volunteer_applications: "طلب تطوع", teams: "فريق",
+    profiles: "حساب", team_members: "عضو فريق", tasks: "مهمة"
+  })[e] || e || "—";
+}
+const STATUS_WORDS = {
+  draft: "مسودة", in_review: "قيد المراجعة", published: "منشورة", closed: "مغلقة",
+  archived: "مؤرشفة", rejected: "مرفوضة", new: "جديد", interview: "مقابلة",
+  accepted: "مقبول", todo: "للتنفيذ", doing: "قيد التنفيذ", done: "خلصت",
+  lead: "قائد", member: "عضو"
+};
+function statusWord(v) {
+  const s = String(v);
+  return STATUS_WORDS[s] ? `${STATUS_WORDS[s]}` : s;
+}
+function auditDetails(d) {
+  if (!d || typeof d !== "object") return "";
+  return Object.entries(d).map(([k, v]) =>
+    `${k}: ${v && typeof v === "object" ? JSON.stringify(v) : statusWord(v)}`).join(" · ");
+}
+
+/* =====================================================================
+   إدارة الفرص
+   ===================================================================== */
+VIEWS.opportunities = async function () {
+  const [opps, profs] = await Promise.all([
+    q(st.client.from("opportunities").select("*").order("updated_at", { ascending: false }).limit(1000)),
+    loadProfiles()
+  ]);
+  st.cache.opps = opps;
+
+  return `
+  <div class="page-h">
+    <div><h1>إدارة الفرص</h1><div class="sub">${nf(opps.length)} فرصة في الداتابيز · الفرص المنشورة بس هي اللي بتظهر للزوار</div></div>
+    <div class="row">${can.editOpps() ? `<button class="btn gold" data-act="new-opp">+ فرصة جديدة</button>` : ""}</div>
+  </div>
+
+  <div class="filters">
+    <div class="field grow"><label>بحث</label>
+      <input class="inp" id="op-search" data-f="search" placeholder="اسم الفرصة أو الجهة المنظمة"></div>
+    <div class="field"><label>الحالة</label>
+      <select class="inp" id="op-status" data-f="status">
+        <option value="">كل الحالات</option>
+        ${Object.entries(OPP_STATUS).map(([k, v]) => `<option value="${k}">${v.l}</option>`).join("")}
+      </select></div>
+    <div class="field"><label>التصنيف</label>
+      <select class="inp" id="op-cat" data-f="cat">
+        <option value="">كل التصنيفات</option>
+        ${st.cats.map(c => `<option value="${attr(c)}">${esc(c)}</option>`).join("")}
+      </select></div>
+  </div>
+
+  <div class="card pad0"><div class="tbl-wrap" id="opp-list"></div></div>`;
+};
+
+function oppFiltered() {
+  const s = ($("#op-search") && $("#op-search").value || "").trim().toLowerCase();
+  const stt = ($("#op-status") && $("#op-status").value) || "";
+  const cat = ($("#op-cat") && $("#op-cat").value) || "";
+  return (st.cache.opps || []).filter(o => {
+    if (stt && o.status !== stt) return false;
+    if (cat && o.category !== cat) return false;
+    if (s) {
+      const hay = [o.title, o.organizer, o.location, o.description].join(" ").toLowerCase();
+      if (hay.indexOf(s) === -1) return false;
+    }
+    return true;
+  });
+}
+
+function renderOppList() {
+  const box = $("#opp-list");
+  if (!box) return;
+  const rows = oppFiltered();
+  const profs = st.cache.profiles || {};
+
+  if (!rows.length) {
+    box.innerHTML = `<div style="padding:16px">${emptyBox("مفيش فرص مطابقة", (st.cache.opps || []).length ? "جرّبي تغيير الفلتر" : "ابدأي بإضافة أول فرصة", "◈")}</div>`;
+    return;
+  }
+
+  box.innerHTML = `<table class="tbl">
+    <thead><tr>
+      <th>الفرصة</th><th>التصنيف</th><th>آخر موعد</th><th>الحالة</th><th>آخر تعديل</th><th></th>
+    </tr></thead>
+    <tbody>${rows.map(o => {
+      const S = OPP_STATUS[o.status] || { l: o.status, c: "" };
+      const acts = [];
+      if (can.editOpps()) acts.push(`<button class="btn sm" data-act="edit-opp" data-id="${attr(o.id)}">تعديل</button>`);
+      if (can.editOpps() && o.status === "draft") acts.push(`<button class="btn sm" data-act="submit-opp" data-id="${attr(o.id)}">للمراجعة</button>`);
+      if (can.publish() && (o.status === "draft" || o.status === "in_review")) acts.push(`<button class="btn sm gold" data-act="publish-opp" data-id="${attr(o.id)}">نشر</button>`);
+      if (can.editOpps() && o.status === "published") acts.push(`<button class="btn sm" data-act="close-opp" data-id="${attr(o.id)}">قفل</button>`);
+      if (can.editOpps() && (o.status === "published" || o.status === "closed")) acts.push(`<button class="btn sm" data-act="archive-opp" data-id="${attr(o.id)}">أرشفة</button>`);
+      if (can.owner()) acts.push(`<button class="btn sm danger" data-act="del-opp" data-id="${attr(o.id)}">حذف</button>`);
+      const who = profs[o.created_by];
+      return `<tr>
+        <td data-l="الفرصة"><div style="min-width:0">
+          <div class="t-title">${esc(o.title)}</div>
+          <div class="t-sub">${esc(o.organizer || "—")}${o.review_note ? ` · <span class="red">مرجّعة: ${esc(o.review_note)}</span>` : ""}</div>
+        </div></td>
+        <td data-l="التصنيف"><span class="tag">${esc(o.category || "—")}</span></td>
+        <td data-l="آخر موعد">${deadlineBadge(o.deadline, true)}</td>
+        <td data-l="الحالة"><span class="badge ${S.c}">${esc(S.l)}</span></td>
+        <td data-l="آخر تعديل"><div class="tiny muted">${esc(fmtDateTime(o.updated_at))}<br>${esc(who ? personLabel(who) : "—")}</div></td>
+        <td class="cell-actions">${acts.join("") || `<span class="tiny muted">بدون إجراءات لدورك</span>`}</td>
+      </tr>`;
+    }).join("")}</tbody></table>`;
+}
+
+/* ---------- نموذج الفرصة ---------- */
+function oppForm(o) {
+  const isEdit = !!o;
+  const x = o || {};
+  const ownerStatus = can.owner();
+  return `${sheetHead(isEdit ? "تعديل الفرصة" : "فرصة جديدة",
+      isEdit ? "التعديل بيتسجل في سجل التغييرات باسمك" : "الحفظ بيخليها مسودة لحد ما تتبعت للمراجعة")}
+  <form id="opp-form" class="stack">
+    <div class="grid2">
+      <div class="field span2"><label for="f_title">اسم الفرصة *</label>
+        <input class="inp" id="f_title" value="${attr(x.title || "")}" required maxlength="200"></div>
+
+      <div class="field"><label for="f_org">الجهة المنظمة</label>
+        <input class="inp" id="f_org" value="${attr(x.organizer || "")}" maxlength="160" placeholder="مثال: جامعة هارفارد"></div>
+
+      <div class="field"><label for="f_cat">التصنيف *</label>
+        <input class="inp" id="f_cat" list="cats-list" value="${attr(x.category || st.cats[0] || "")}" required maxlength="60">
+        <datalist id="cats-list">${st.cats.map(c => `<option value="${attr(c)}"></option>`).join("")}</datalist></div>
+
+      <div class="field span2"><label for="f_desc">الوصف</label>
+        <textarea class="inp" id="f_desc" rows="3" maxlength="4000">${esc(x.description || "")}</textarea></div>
+
+      <div class="field span2"><label for="f_req">شروط التقديم</label>
+        <textarea class="inp" id="f_req" rows="3" maxlength="4000" placeholder="سطر لكل شرط">${esc(x.requirements || "")}</textarea></div>
+
+      <div class="field"><label for="f_age">الفئة العمرية</label>
+        <input class="inp" id="f_age" value="${attr(x.age_range || "")}" maxlength="80" placeholder="مثال: 18 – 25 سنة"></div>
+
+      <div class="field"><label for="f_loc">الدولة والمحافظة</label>
+        <input class="inp" id="f_loc" value="${attr(x.location || "")}" maxlength="120" placeholder="مثال: مصر — كل المحافظات"></div>
+
+      <div class="field"><label for="f_deadline">آخر موعد للتقديم</label>
+        <input class="inp" id="f_deadline" type="date" value="${attr((x.deadline || "").slice(0, 10))}">
+        <div class="hint">لو مفيش موعد محدد، سيبيها فاضية</div></div>
+
+      ${ownerStatus ? `<div class="field"><label for="f_status">الحالة</label>
+        <select class="inp" id="f_status">
+          ${Object.entries(OPP_STATUS).filter(([k]) => k !== "rejected").map(([k, v]) =>
+            `<option value="${k}" ${x.status === k ? "selected" : ""}>${v.l}</option>`).join("")}
+        </select></div>` : `<div class="field"><label>الحالة</label>
+        <div class="inp" style="opacity:.7">${esc((OPP_STATUS[x.status] || OPP_STATUS.draft).l)}</div></div>`}
+
+      <div class="field"><label for="f_link">رابط التقديم</label>
+        <input class="inp mono" id="f_link" value="${attr(x.link || "")}" placeholder="https://…" spellcheck="false"></div>
+
+      <div class="field"><label for="f_img">صورة الفرصة (رابط)</label>
+        <input class="inp mono" id="f_img" value="${attr(x.image_url || "")}" placeholder="https://…" spellcheck="false"></div>
+    </div>
+
+    <div id="opp-err"></div>
+
+    <div class="row" style="justify-content:flex-end;margin-top:6px">
+      <button type="button" class="btn ghost" data-act="modal-close">إلغاء</button>
+      ${can.editOpps() && (!isEdit || x.status === "draft") ? `<button type="submit" class="btn" data-send="review">حفظ وإرسال للمراجعة</button>` : ""}
+      <button type="submit" class="btn gold">${isEdit ? "حفظ التعديل" : "حفظ كمسودة"}</button>
+    </div>
+    ${isEdit ? `<div class="tiny muted" style="margin-top:8px">أضيفت ${esc(fmtDateTime(x.created_at))}${x.published_at ? ` · اتنشرت ${esc(fmtDateTime(x.published_at))}` : ""}</div>` : ""}
+  </form>`;
+}
+
+function readOppForm(o) {
+  const val = id => { const el = $("#" + id); return el ? el.value.trim() : ""; };
+  const payload = {
+    title: val("f_title"),
+    organizer: val("f_org") || null,
+    category: val("f_cat"),
+    description: val("f_desc") || null,
+    requirements: val("f_req") || null,
+    age_range: val("f_age") || null,
+    location: val("f_loc") || null,
+    deadline: val("f_deadline") || null,
+    link: val("f_link") || null,
+    image_url: val("f_img") || null
+  };
+  if (!payload.title) throw new Error("اسم الفرصة مطلوب");
+  if (!payload.category) throw new Error("التصنيف مطلوب");
+  ["link", "image_url"].forEach(k => {
+    if (payload[k] && !/^https?:\/\//i.test(payload[k])) throw new Error(k === "link" ? "رابط التقديم لازم يبدأ بـ http" : "رابط الصورة لازم يبدأ بـ http");
+  });
+  const sel = $("#f_status");
+  if (sel) payload.status = sel.value;
+  return payload;
+}
+
+/* =====================================================================
+   مراجعة الفرص
+   ===================================================================== */
+VIEWS.review = async function () {
+  const [rows, profs] = await Promise.all([
+    q(st.client.from("opportunities").select("*").order("submitted_at", { ascending: true }).limit(1000)),
+    loadProfiles()
+  ]);
+  st.cache.opps = rows;
+  const queue = rows.filter(o => o.status === "in_review");
+  const returned = rows.filter(o => o.status === "draft" && o.review_note).slice(0, 6);
+
+  return `
+  <div class="page-h">
+    <div><h1>مراجعة الفرص</h1><div class="sub">${nf(queue.length)} فرصة مستنية قرار · النشر أو الإرجاع بيتسجل باسمك في السجل</div></div>
+    ${can.publish() ? "" : `<span class="badge gold">دورك: ${esc(ROLE_LABEL[st.role])} — المراجعة من حق المالكة والمراجع</span>`}
+  </div>
+
+  ${queue.length ? `<div class="stack">${queue.map(o => {
+    const who = profs[o.created_by];
+    return `<div class="card">
+      <div class="card-h">
+        <div style="min-width:0">
+          <div style="font-weight:800">${esc(o.title)}</div>
+          <div class="tiny muted">${esc(o.category || "")}${o.organizer ? " · " + esc(o.organizer) : ""}${o.location ? " · " + esc(o.location) : ""}</div>
+        </div>
+        <span class="badge blue">قيد المراجعة</span>
+      </div>
+      <div class="kv" style="margin-bottom:10px">
+        <div class="k">أضافها</div><div>${esc(who ? personLabel(who) : "—")}</div>
+        <div class="k">اتبعتت</div><div>${esc(fmtDateTime(o.submitted_at || o.updated_at))}</div>
+        <div class="k">آخر موعد</div><div>${deadlineBadge(o.deadline, true)}</div>
+        ${o.requirements ? `<div class="k">الشروط</div><div class="small">${esc(String(o.requirements).slice(0, 220))}</div>` : ""}
+        ${o.link ? `<div class="k">الرابط</div><div class="mono" style="overflow-wrap:anywhere">${esc(o.link)}</div>` : ""}
+      </div>
+      <div class="row">
+        <button class="btn sm" data-act="preview-opp" data-id="${attr(o.id)}">معاينة التفاصيل</button>
+        ${can.publish() ? `
+          <button class="btn sm gold" data-act="review-publish" data-id="${attr(o.id)}">نشر</button>
+          <button class="btn sm" data-act="review-return" data-id="${attr(o.id)}">إرجاع للمسودة</button>` : ""}
+      </div>
+    </div>`;
+  }).join("")}</div>` : `<div class="card">${emptyBox("مفيش فرص مستنية مراجعة", "أي فرصة المحرر يبعتها للمراجعة هتظهر هنا", "✓")}</div>`}
+
+  ${returned.length ? `<div class="card" style="margin-top:16px">
+    <div class="card-h"><h3>رجعت للمسودة</h3></div>
+    <div class="stack">${returned.map(o => `<div class="spread" style="border-bottom:1px solid rgba(52,72,87,.5);padding-bottom:8px">
+      <div style="min-width:0"><div class="small" style="font-weight:600">${esc(o.title)}</div>
+      <div class="tiny red">السبب: ${esc(o.review_note)}</div></div>
+      <div class="tiny muted nowrap">${esc(fmtDateTime(o.reviewed_at))}</div>
+    </div>`).join("")}</div>
+  </div>` : ""}`;
+};
+
+function previewOpp(o) {
+  const rows = [
+    ["الحالة", (OPP_STATUS[o.status] || {}).l || o.status],
+    ["التصنيف", o.category], ["الجهة المنظمة", o.organizer],
+    ["الوصف", o.description], ["شروط التقديم", o.requirements],
+    ["الفئة العمرية", o.age_range], ["الدولة والمحافظة", o.location],
+    ["آخر موعد", o.deadline ? fmtDate(o.deadline) : ""],
+    ["رابط التقديم", o.link], ["صورة الفرصة", o.image_url],
+    ["أضيفت", fmtDateTime(o.created_at)],
+    ["اتبعتت للمراجعة", o.submitted_at ? fmtDateTime(o.submitted_at) : ""],
+    ["اتنشرت", o.published_at ? fmtDateTime(o.published_at) : ""],
+    ["ملاحظة المراجعة", o.review_note]
+  ].filter(r => r[1]);
+
+  openModal(`${sheetHead(o.title, "معاينة كاملة زي ما هي محفوظة")}
+    <div class="stack">${rows.map(([k, v]) => `<div class="kv"><div class="k">${esc(k)}</div>
+      <div style="overflow-wrap:anywhere;white-space:pre-wrap">${esc(v)}</div></div>`).join("")}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px">
+      <button class="btn ghost" data-act="modal-close">قفل</button>
+      ${can.publish() && o.status === "in_review" ? `<button class="btn gold" data-act="review-publish" data-id="${attr(o.id)}">نشر</button>
+        <button class="btn" data-act="review-return" data-id="${attr(o.id)}">إرجاع للمسودة</button>` : ""}
+    </div>`);
+}
+
+
+/* =====================================================================
+   طلبات التطوع
+   ===================================================================== */
+VIEWS.applications = async function () {
+  const [rows, teams] = await Promise.all([
+    q(st.client.from("volunteer_applications").select("*").order("created_at", { ascending: false }).limit(1000)),
+    q(st.client.from("teams").select("id,name,sort_order").order("sort_order")).catch(() => [])
+  ]);
+  st.cache.apps = rows;
+  st.cache.teams = teams || [];
+
+  return `
+  <div class="page-h">
+    <div><h1>طلبات التطوع</h1><div class="sub">${nf(rows.length)} طلب · بيانات المتطوعين بتظهر للأدمن المسجل بس (RLS)</div></div>
+  </div>
+
+  <div class="note" style="margin-bottom:14px">
+    الرفض مستحيل من غير سبب مكتوب — قاعدة البيانات نفسها بترفضه (constraint).
+    والطلبات المرفوضة بتتمسح تلقائيًا بعد ٧ أيام من قرار الرفض لو الحذف المجدول شغال على المشروع.
+  </div>
+
+  <div class="filters">
+    <div class="field grow"><label>بحث</label>
+      <input class="inp" id="ap-search" data-f="search" placeholder="الاسم أو الإيميل أو رقم الواتساب"></div>
+    <div class="field"><label>الحالة</label>
+      <select class="inp" id="ap-status" data-f="status"><option value="">كل الحالات</option>
+        ${Object.entries(APP_STATUS).map(([k, v]) => `<option value="${k}">${v.l}</option>`).join("")}</select></div>
+    <div class="field"><label>الفريق</label>
+      <select class="inp" id="ap-team" data-f="team"><option value="">كل الفرق</option>
+        ${(st.cache.teams || []).map(t => `<option value="${attr(t.name)}">${esc(t.name)}</option>`).join("")}</select></div>
+  </div>
+
+  <div class="card pad0"><div class="tbl-wrap" id="app-list"></div></div>`;
+};
+
+function appsFiltered() {
+  const s = ($("#ap-search") && $("#ap-search").value || "").trim().toLowerCase();
+  const stt = ($("#ap-status") && $("#ap-status").value) || "";
+  const team = ($("#ap-team") && $("#ap-team").value) || "";
+  return (st.cache.apps || []).filter(a => {
+    if (stt && a.status !== stt) return false;
+    if (team && a.team !== team) return false;
+    if (s) {
+      const hay = [a.full_name, a.email, a.whatsapp, a.mobile, a.governorate].join(" ").toLowerCase();
+      if (hay.indexOf(s) === -1) return false;
+    }
+    return true;
+  });
+}
+
+function renderAppList() {
+  const box = $("#app-list");
+  if (!box) return;
+  const rows = appsFiltered();
+  if (!rows.length) {
+    box.innerHTML = `<div style="padding:16px">${emptyBox("مفيش طلبات مطابقة",
+      (st.cache.apps || []).length ? "جرّبي تغيير الفلتر" : "أول ما حد يبعت الفورم هيتسجل هنا", "☰")}</div>`;
+    return;
+  }
+  box.innerHTML = `<table class="tbl">
+    <thead><tr><th>المتقدم</th><th>الفريق</th><th>المحافظة</th><th>العمر</th><th>واتساب</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead>
+    <tbody>${rows.map(a => {
+      const S = APP_STATUS[a.status] || { l: a.status, c: "" };
+      const minor = Number(a.age) < 18;
+      return `<tr>
+        <td data-l="المتقدم"><div><div class="t-title">${esc(a.full_name)}</div>
+          <div class="t-sub mono" style="direction:ltr;text-align:right">${esc(a.email)}</div></div></td>
+        <td data-l="الفريق"><span class="tag">${esc(a.team)}</span></td>
+        <td data-l="المحافظة">${esc(a.governorate)}</td>
+        <td data-l="العمر">${esc(a.age)}${minor ? ` <span class="badge red" style="font-size:10px">قاصر</span>` : ""}</td>
+        <td data-l="واتساب"><span class="mono">${esc(a.whatsapp)}</span></td>
+        <td data-l="الحالة"><span class="badge ${S.c}">${esc(S.l)}</span></td>
+        <td data-l="التاريخ"><span class="tiny muted">${esc(fmtDateTime(a.created_at))}</span></td>
+        <td class="cell-actions"><button class="btn sm" data-act="app-open" data-id="${attr(a.id)}">فتح</button></td>
+      </tr>`;
+    }).join("")}</tbody></table>`;
+}
+
+function appDrawer(a) {
+  const S = APP_STATUS[a.status] || { l: a.status };
+  const minor = Number(a.age) < 18;
+  const rows = [
+    ["الاسم بالكامل", a.full_name], ["البريد الإلكتروني", a.email],
+    ["رقم واتساب", a.whatsapp], ["رقم الموبايل", a.mobile],
+    ["المحافظة", a.governorate], ["العمر", a.age],
+    ["رقم ولي الأمر", a.guardian_phone],
+    ["ساعات أسبوعيًا", a.hours_per_week], ["الخبرات السابقة", a.prior_experience],
+    ["الالتزام", a.commitment ? "موافق يلتزم" : "غير موافق"],
+    ["الفريق المطلوب", a.team], ["تاريخ الإرسال", fmtDateTime(a.created_at)],
+    ["آخر تحديث", fmtDateTime(a.updated_at)],
+    ["قرار اتاخد", a.decided_at ? fmtDateTime(a.decided_at) : ""],
+    ["سبب الرفض", a.rejection_reason]
+  ].filter(r => r[1] !== null && r[1] !== undefined && r[1] !== "");
+
+  openModal(`${sheetHead(a.full_name, `${S.l} · ${a.team}`)}
+    ${minor && !a.guardian_phone ? `<div class="note bad" style="margin-bottom:12px">المتقدم تحت ١٨ سنة ومفيش رقم ولي أمر مسجل. القاعدة الجديدة بتمنع ده من أول ما تتشغّل.</div>` : ""}
+    <div class="stack" style="margin-bottom:14px">${rows.map(([k, v]) => `<div class="kv">
+      <div class="k">${esc(k)}</div><div style="overflow-wrap:anywhere;white-space:pre-wrap">${esc(v)}</div></div>`).join("")}</div>
+
+    <div class="row" style="margin-bottom:14px">
+      <a class="btn sm" href="https://wa.me/${attr(String(a.whatsapp || "").replace(/[^0-9]/g, ""))}" target="_blank" rel="noopener">واتساب</a>
+      <a class="btn sm" href="tel:${attr(a.mobile || "")}">اتصال</a>
+      <a class="btn sm" href="mailto:${attr(a.email || "")}">إيميل</a>
+    </div>
+
+    <hr class="sep">
+    <div class="field"><label for="app-dec">قرار الطلب</label>
+      <select class="inp" id="app-dec">
+        ${Object.entries(APP_STATUS).map(([k, v]) => `<option value="${k}" ${a.status === k ? "selected" : ""}>${v.l}</option>`).join("")}
+      </select>
+      <div class="hint">لو اخترتي "غير مقبول حاليًا" لازم تكتبي سبب — غير كده الداتابيز هترفض الحفظ.</div>
+    </div>
+    <div class="field" id="app-reason-wrap" style="margin-top:10px;display:none">
+      <label for="app-reason">سبب الرفض *</label>
+      <textarea class="inp" id="app-reason" rows="3" placeholder="مثال: عدد الساعات المتاح أقل من احتياج الفريق">${esc(a.rejection_reason || "")}</textarea>
+    </div>
+    <div id="app-err"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn ghost" data-act="modal-close">قفل</button>
+      <button class="btn gold" data-act="app-save" data-id="${attr(a.id)}">حفظ القرار</button>
+    </div>`);
+
+  const dec = $("#app-dec"), wrap = $("#app-reason-wrap");
+  const sync = () => { wrap.style.display = dec.value === "rejected" ? "flex" : "none"; };
+  dec.onchange = sync; sync();
+}
+
+/* =====================================================================
+   إدارة الفرق
+   ===================================================================== */
+VIEWS.teams = async function (param) {
+  const [teams, members, tasks, perms] = await Promise.all([
+    q(st.client.from("teams").select("*").order("sort_order")),
+    q(st.client.from("team_members").select("*").order("created_at")),
+    q(st.client.from("tasks").select("*").order("created_at", { ascending: false })),
+    q(st.client.from("team_permissions").select("*"))
+  ]);
+  st.cache.teamsFull = { teams, members, tasks, perms };
+
+  if (param) return teamDetail(param, { teams, members, tasks, perms });
+
+  return `
+  <div class="page-h">
+    <div><h1>إدارة الفرق</h1><div class="sub">${nf(teams.length)} فرق · ${nf(members.length)} عضو · ${nf(tasks.filter(t => t.status !== "done").length)} مهمة مفتوحة</div></div>
+  </div>
+
+  ${teams.length ? `<div class="team-grid">${teams.map(t => {
+    const ms = members.filter(m => m.team_id === t.id);
+    const lead = ms.find(m => m.role_in_team === "lead");
+    const ts = tasks.filter(x => x.team_id === t.id);
+    return `<div class="team-card">
+      <div class="nm">${esc(t.name)}</div>
+      <div class="tiny muted">${esc(t.description || "بدون وصف")}</div>
+      <div class="row tiny">
+        <span class="tag">${nf(ms.length)} عضو</span>
+        <span class="tag">${nf(ts.filter(x => x.status !== "done").length)} مهمة</span>
+        ${lead ? `<span class="badge gold">القائد: ${esc(lead.full_name)}</span>` : `<span class="badge dim">مفيش قائد</span>`}
+      </div>
+      <button class="btn sm" data-act="team-open" data-id="${attr(t.id)}">فتح الفريق</button>
+    </div>`;
+  }).join("")}</div>` : `<div class="card">${emptyBox("مفيش فرق", "شغّلي ملحق الإعداد عشان الفرق السبعة تتضاف", "⚑")}</div>`}`;
+};
+
+function teamDetail(id, data) {
+  const t = data.teams.find(x => String(x.id) === String(id));
+  if (!t) return `<div class="card">${emptyBox("الفريق مش موجود", "", "⚑")}</div>`;
+  const members = data.members.filter(m => m.team_id === t.id);
+  const tasks = data.tasks.filter(x => x.team_id === t.id);
+  const perms = data.perms.filter(p => p.team_id === t.id);
+
+  return `
+  <div class="page-h">
+    <div>
+      <button class="btn ghost sm" data-act="go" data-route="teams" style="margin-bottom:6px">→ كل الفرق</button>
+      <h1>${esc(t.name)}</h1>
+      <div class="sub">${esc(t.description || "بدون وصف")}</div>
+    </div>
+    <div class="row">
+      ${can.owner() ? `<button class="btn sm" data-act="team-edit" data-id="${attr(t.id)}">تعديل الفريق</button>` : ""}
+      <button class="btn sm gold" data-act="task-add" data-team="${attr(t.id)}">+ مهمة</button>
+      <button class="btn sm" data-act="member-add" data-team="${attr(t.id)}">+ عضو</button>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="stack">
+      <div class="card pad0">
+        <div style="padding:14px 14px 0"><div class="card-h"><h3>الأعضاء</h3><span class="tag">${nf(members.length)}</span></div></div>
+        <div class="tbl-wrap">
+          ${members.length ? `<table class="tbl"><thead><tr><th>الاسم</th><th>الدور</th><th>صلاحياته</th><th></th></tr></thead>
+          <tbody>${members.map(m => `<tr>
+            <td data-l="الاسم"><div><div class="t-title">${esc(m.full_name)}</div>
+              <div class="t-sub mono" style="direction:ltr;text-align:right">${esc(m.email || "")}</div></div></td>
+            <td data-l="الدور">${m.role_in_team === "lead" ? `<span class="badge gold">قائد</span>` : `<span class="badge">عضو</span>`}</td>
+            <td data-l="صلاحياته"><div class="row">${(m.permissions || []).length ? (m.permissions || []).map(p => `<span class="tag">${esc(CAPS[p] || p)}</span>`).join("") : `<span class="tiny muted">—</span>`}</div></td>
+            <td class="cell-actions">
+              <button class="btn sm" data-act="member-edit" data-id="${attr(m.id)}">تعديل</button>
+              <button class="btn sm danger" data-act="member-del" data-id="${attr(m.id)}">حذف</button>
+            </td></tr>`).join("")}</tbody></table>`
+          : `<div style="padding:16px">${emptyBox("مفيش أعضاء في الفريق ده", "ضيفي أعضاء بالاسم، واربطيهم بحساب بعدين لما يبقى لهم حساب", "☺")}</div>`}
+        </div>
+      </div>
+
+      <div class="card pad0">
+        <div style="padding:14px 14px 0"><div class="card-h"><h3>المهام</h3><span class="tag">${nf(tasks.length)}</span></div></div>
+        <div class="tbl-wrap">
+          ${tasks.length ? `<table class="tbl"><thead><tr><th>المهمة</th><th>المكلّف</th><th>الموعد</th><th>الحالة</th><th></th></tr></thead>
+          <tbody>${tasks.map(x => `<tr>
+            <td data-l="المهمة"><div><div class="t-title">${esc(x.title)}</div>
+              ${x.details ? `<div class="t-sub">${esc(String(x.details).slice(0, 120))}</div>` : ""}</div></td>
+            <td data-l="المكلّف">${esc(x.assignee_name || "—")}</td>
+            <td data-l="الموعد">${x.due_date ? deadlineBadge(x.due_date, true) : `<span class="tiny muted">—</span>`}</td>
+            <td data-l="الحالة"><span class="badge ${x.status === "done" ? "green" : x.status === "doing" ? "gold" : ""}">${esc(TASK_STATUS[x.status] || x.status)}</span></td>
+            <td class="cell-actions">
+              <button class="btn sm" data-act="task-next" data-id="${attr(x.id)}">${x.status === "done" ? "إرجاع" : "تقديم"}</button>
+              <button class="btn sm danger" data-act="task-del" data-id="${attr(x.id)}">حذف</button>
+            </td></tr>`).join("")}</tbody></table>`
+          : `<div style="padding:16px">${emptyBox("مفيش مهام لسه", "أول مهمة بتتضاف من الزرار فوق", "≡")}</div>`}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>صلاحيات الفريق</h3>${can.owner() ? "" : `<span class="tiny muted">المالكة بس</span>`}</div>
+      ${Object.entries(CAPS).map(([k, label]) => {
+        const row = perms.find(p => p.capability === k);
+        const on = !!(row && row.allowed);
+        return `<div class="perm-row"><div>${esc(label)}</div>
+          <button class="switch ${on ? "on" : ""}" data-act="perm-toggle" data-team="${attr(t.id)}" data-cap="${k}"
+            ${can.owner() ? "" : "disabled"} aria-pressed="${on}" aria-label="${attr(label)}"><i></i></button></div>`;
+      }).join("")}
+      <p class="tiny muted" style="margin-top:10px">الصلاحيات دي بتنظيم الشغل جوه اللوحة. اللي بيحمي الداتابيز فعليًا هو أدوار الحسابات (مالكة / محرر / مراجع) في شاشة المستخدمين.</p>
+    </div>
+  </div>`;
+}
+
+/* =====================================================================
+   سجل التغييرات
+   ===================================================================== */
+VIEWS.audit = async function () {
+  const rows = await q(st.client.from("audit_log").select("*").order("at", { ascending: false }).limit(100));
+  st.cache.audit = rows;
+  return `
+  <div class="page-h">
+    <div><h1>سجل التغييرات</h1><div class="sub">إضافة فقط — مفيش تعديل ولا حذف، والداتابيز نفسها بتمنعهم</div></div>
+  </div>
+  <div class="filters">
+    <div class="field grow"><label>بحث</label>
+      <input class="inp" id="au-search" data-f="search" placeholder="نوع العملية أو الإيميل"></div>
+    <div class="field"><label>النوع</label>
+      <select class="inp" id="au-entity" data-f="entity"><option value="">كل الأنواع</option>
+        <option value="opportunities">فرص</option><option value="volunteer_applications">طلبات تطوع</option>
+        <option value="teams">فرق</option><option value="team_members">أعضاء فرق</option>
+        <option value="tasks">مهام</option><option value="profiles">حسابات</option></select></div>
+  </div>
+  <div class="card pad0"><div class="tbl-wrap" id="au-list"></div>
+    <div style="padding:12px;text-align:center"><button class="btn sm" data-act="audit-more">حمّل ١٠٠ أقدم</button></div>
+  </div>`;
+};
+
+function renderAuditList() {
+  const box = $("#au-list");
+  if (!box) return;
+  const s = ($("#au-search") && $("#au-search").value || "").trim().toLowerCase();
+  const ent = ($("#au-entity") && $("#au-entity").value) || "";
+  const rows = (st.cache.audit || []).filter(x => {
+    if (ent && x.entity !== ent) return false;
+    if (s && ![x.action, x.actor_email, x.entity].join(" ").toLowerCase().includes(s)) return false;
+    return true;
+  });
+  if (!rows.length) { box.innerHTML = `<div style="padding:16px">${emptyBox("مفيش سطور مطابقة", "جرّبي تغيير الفلتر", "≡")}</div>`; return; }
+  box.innerHTML = `<table class="tbl"><thead><tr><th>الوقت</th><th>العملية</th><th>النوع</th><th>التفاصيل</th><th>اللي عملها</th></tr></thead>
+    <tbody>${rows.map(x => `<tr>
+      <td data-l="الوقت"><span class="tiny muted nowrap">${esc(fmtDateTime(x.at))}</span></td>
+      <td data-l="العملية"><span style="font-weight:600">${esc(x.action || "—")}</span></td>
+      <td data-l="النوع"><span class="tag">${esc(entityLabel(x.entity))}</span></td>
+      <td data-l="التفاصيل"><span class="tiny muted" style="overflow-wrap:anywhere">${esc(auditDetails(x.details))}</span></td>
+      <td data-l="اللي عملها"><span class="tiny mono" style="direction:ltr">${esc(x.actor_email || "تلقائي")}</span></td>
+    </tr>`).join("")}</tbody></table>`;
+}
+
+/* =====================================================================
+   المستخدمين والصلاحيات
+   ===================================================================== */
+VIEWS.users = async function () {
+  const rows = await q(st.client.from("profiles").select("*").order("created_at"));
+  const members = await q(st.client.from("team_members").select("profile_id,team_id")).catch(() => []);
+  const teams = await q(st.client.from("teams").select("id,name")).catch(() => []);
+  const teamName = (tid) => { const t = (teams || []).find(x => String(x.id) === String(tid)); return t ? t.name : "#" + tid; };
+
+  return `
+  <div class="page-h">
+    <div><h1>المستخدمين والصلاحيات</h1><div class="sub">${nf(rows.length)} حساب · الصلاحية محفوظة في الداتابيز، ومفيش حد يقدر يغيّر صلاحيته بنفسه</div></div>
+  </div>
+
+  <div class="note" style="margin-bottom:14px">
+    <b>إنشاء الحسابات من Supabase مش من هنا:</b> التسجيل العام مقفول، فالحساب بيتعمل من
+    Authentication ← Users ← Add user. أول ما الحساب يتعمل، بيظهر هنا تلقائيًا بصلاحية "مراجع"،
+    والمالكة هي اللي تغيّرها. الحساب الوحيد اللي مش ممكن تغيّري صلاحيته هو حسابك لو مش مالكة.
+  </div>
+
+  <div class="card pad0"><div class="tbl-wrap">
+    <table class="tbl"><thead><tr><th>الحساب</th><th>الصلاحية</th><th>الفرق</th><th>تاريخ الإنشاء</th></tr></thead>
+    <tbody>${rows.map(p => {
+      const tms = (members || []).filter(m => m.profile_id === p.id);
+      return `<tr>
+        <td data-l="الحساب"><div><div class="t-title">${esc(p.full_name || "بدون اسم")}</div>
+          <div class="t-sub mono" style="direction:ltr;text-align:right">${esc(p.email || p.id)}</div></div></td>
+        <td data-l="الصلاحية">${can.owner() && p.id !== st.me.id ? `
+          <select class="inp" data-role-for="${attr(p.id)}" style="max-width:170px">
+            ${Object.entries(ROLE_LABEL).map(([k, v]) => `<option value="${k}" ${p.role === k ? "selected" : ""}>${v}</option>`).join("")}
+          </select>` : `<span class="role">${esc(ROLE_LABEL[p.role] || p.role)}</span>`}
+          <div class="tiny muted" style="margin-top:4px">${esc(ROLE_DESC[p.role] || "")}</div></td>
+        <td data-l="الفرق">${tms.length ? tms.map(m => `<span class="tag">${esc(teamName(m.team_id))}</span>`).join("") : `<span class="tiny muted">—</span>`}</td>
+        <td data-l="تاريخ الإنشاء"><span class="tiny muted">${esc(fmtDateTime(p.created_at))}</span></td>
+      </tr>`;
+    }).join("")}</tbody></table>
+  </div></div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-h"><h3>الأدوار التلاتة</h3></div>
+    <div class="stack">
+      ${Object.entries(ROLE_LABEL).map(([k, v]) => `<div class="spread" style="border-bottom:1px solid rgba(52,72,87,.5);padding-bottom:8px">
+        <div><span class="role">${esc(v)}</span> <span class="small muted">${esc(ROLE_DESC[k])}</span></div>
+        <span class="tiny muted mono">${k}</span></div>`).join("")}
+    </div>
+  </div>`;
+};
+
+
+/* =====================================================================
+   الإعدادات
+   ===================================================================== */
+VIEWS.settings = async function () {
+  const masked = st.cfg ? st.cfg.key.slice(0, 12) + "…" + st.cfg.key.slice(-4) : "—";
+  return `
+  <div class="page-h">
+    <div><h1>الإعدادات</h1><div class="sub">الاتصال، فحص الإعداد، التصدير والاستيراد</div></div>
+  </div>
+
+  <div class="cols">
+    <div class="stack">
+      <div class="card">
+        <div class="card-h"><h3>الاتصال بـ Supabase</h3><span class="badge green">متصل</span></div>
+        <div class="kv">
+          <div class="k">المشروع</div><div class="mono" style="overflow-wrap:anywhere">${esc(st.cfg.url)}</div>
+          <div class="k">المفتاح</div><div class="mono">${esc(masked)}</div>
+          <div class="k">حسابك</div><div class="mono" style="direction:ltr;text-align:right">${esc(st.me.email || "")}</div>
+          <div class="k">صلاحيتك</div><div><span class="role">${esc(ROLE_LABEL[st.role] || st.role)}</span></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn sm" data-act="conn-test">اختبار الاتصال</button>
+          <button class="btn sm ghost" data-act="conn-change">تغيير الاتصال</button>
+        </div>
+        <p class="tiny muted" style="margin-top:10px">المفتاح ده Publishable key — بيتخضع لصلاحيات الداتابيز. مفيش أي مفتاح سري في الصفحة، ومفيش أي سيرفر في النص.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>فحص الإعداد</h3></div>
+        <p class="small muted" style="margin-bottom:10px">بنتأكد إن كل الجداول والحقول والدوال اللي اللوحة بتستخدمها موجودة على مشروعك فعلًا.</p>
+        <button class="btn" data-act="diag-run">افحصي المشروع</button>
+        <div id="diag" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>التصدير</h3></div>
+        <p class="small muted" style="margin-bottom:10px">نسخة كاملة من كل حاجة في الداتابيز، أو ملفات CSV جاهزة لإكسل.</p>
+        <div class="row">
+          <button class="btn" data-act="export-json">نسخة JSON كاملة</button>
+          <button class="btn sm" data-act="export-csv-apps">CSV الطلبات</button>
+          <button class="btn sm" data-act="export-csv-opps">CSV الفرص</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>الاستيراد</h3>${can.owner() ? "" : `<span class="tiny muted">المالكة بس</span>`}</div>
+        <p class="small muted" style="margin-bottom:10px">ملف JSON بنفس شكل التصدير، أو ملف فرص بس. بيتأكد من الشكل الأول، وبيعرضلك عدد الصفوف قبل أي كتابة، والسجل والحسابات مش بيتستوردوا أبدًا.</p>
+        <div class="row">
+          <label class="btn" style="cursor:pointer;${can.owner() ? "" : "opacity:.5;pointer-events:none"}">اختاري ملف JSON
+            <input type="file" id="imp-file" accept="application/json,.json" style="display:none" ${can.owner() ? "" : "disabled"}>
+          </label>
+          <span class="tiny muted" id="imp-name">مفيش ملف مختار</span>
+        </div>
+        <div id="imp-out" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-h"><h3>إعدادات المنصة</h3>${can.owner() ? "" : `<span class="tiny muted">المالكة بس</span>`}</div>
+        <div class="field"><label for="set-name">اسم المنصة</label>
+          <input class="inp" id="set-name" value="${attr(st.platform.name || "")}" ${can.owner() ? "" : "disabled"}></div>
+        <div class="field" style="margin-top:10px"><label for="set-cats">التصنيفات</label>
+          <input class="inp" id="set-cats" value="${attr(st.cats.join("، "))}" ${can.owner() ? "" : "disabled"}>
+          <div class="hint">بينهم فاصلة. بتظهر في فلتر الفرص وفي فورم الفرصة.</div></div>
+        <div class="row" style="margin-top:12px">
+          ${can.owner() ? `<button class="btn gold" data-act="settings-save">حفظ الإعدادات</button>` : ""}
+        </div>
+        <p class="tiny muted" style="margin-top:10px">الإعدادات دي محفوظة في الداتابيز، فبتشوفها أي حد من الفريق.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>الجلسة</h3></div>
+        <div class="kv">
+          <div class="k">الإيميل</div><div class="mono" style="direction:ltr;text-align:right">${esc(st.me.email || "")}</div>
+          <div class="k">الدور</div><div>${esc(ROLE_LABEL[st.role] || st.role)}</div>
+        </div>
+        <button class="btn danger" style="margin-top:12px" data-act="logout">خروج</button>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>ملاحظات مهمة</h3></div>
+        <ul class="small muted" style="margin:0;padding-inline-start:18px;line-height:2">
+          <li>الموقع بيقرأ الفرص المنشورة بس من الداتابيز (سياسة RLS عامة للقراءة).</li>
+          <li>الفرص غير المنشورة مش ظاهرة لأي زائر، حتى لو حد عرف الرابط.</li>
+          <li>بيانات المتطوعين مقروءة للأدمن المسجل بس.</li>
+          <li>سجل التغييرات ممنوع يتعدّل أو يتشال — التريجر بيرفض.</li>
+          <li>حذف الطلبات المرفوضة بعد ٧ أيام بيحتاج pg_cron شغال على المشروع.</li>
+        </ul>
+      </div>
+    </div>
+  </div>`;
+};
+
+const DIAG_CHECKS = [
+  ["profiles", "جدول الحسابات profiles", () => q(st.client.from("profiles").select("id").limit(1))],
+  ["teams", "الفرق السبعة", async () => {
+    const r = await q(st.client.from("teams").select("name"));
+    if ((r || []).length < 7) throw new Error("لقيت " + (r || []).length + " فرق بدل ٧ — ملف الإعداد ناقص؟");
+  }],
+  ["oppcols", "حقول الفرصة الجديدة (الجهة، الشروط، السن، المكان، الصورة)", () =>
+    q(st.client.from("opportunities").select("id,organizer,requirements,age_range,location,image_url,submitted_at,review_note").limit(1))],
+  ["inreview", "حالة «قيد المراجعة» للفرص", () =>
+    q(st.client.from("opportunities").select("id").eq("status", "in_review").limit(1))],
+  ["guardian", "رقم ولي الأمر في طلبات التطوع", () =>
+    q(st.client.from("volunteer_applications").select("id,guardian_phone").limit(1))],
+  ["members", "جدول أعضاء الفرق team_members", () => q(st.client.from("team_members").select("id").limit(1))],
+  ["tasks", "جدول المهام tasks", () => q(st.client.from("tasks").select("id").limit(1))],
+  ["perms", "جدول صلاحيات الفرق team_permissions", () => q(st.client.from("team_permissions").select("team_id").limit(1))],
+  ["settings", "جدول الإعدادات app_settings", () => q(st.client.from("app_settings").select("key").limit(1))],
+  ["audit", "سجل التغييرات audit_log", () => q(st.client.from("audit_log").select("id").limit(1))]
+];
+
+function isMissingFn(m) { return /does not exist|schema cache|Could not find the function|PGRST202/i.test(String(m || "")); }
+
+async function runDiagnostics() {
+  const box = $("#diag");
+  if (!box) return;
+  box.innerHTML = `<div class="small muted">بفحص…</div>`;
+  const out = [];
+  for (const [key, label, fn] of DIAG_CHECKS) {
+    try { await fn(); out.push({ ok: true, label }); }
+    catch (e) { out.push({ ok: false, label, err: errText(e) }); }
+  }
+  // الدوال
+  try {
+    const { data, error } = await st.client.rpc("my_role");
+    if (error) throw error;
+    out.push({ ok: !!data, label: "دالة الصلاحية my_role", err: data ? null : "بترجع فاضي — حسابك مش في profiles", note: data ? "صلاحيتك: " + (ROLE_LABEL[data] || data) : "" });
+  } catch (e) { out.push({ ok: false, label: "دالة الصلاحية my_role", err: errText(e) }); }
+
+  try {
+    const { error } = await st.client.rpc("review_opportunity", {
+      p_id: "00000000-0000-0000-0000-000000000000", p_decision: "publish"
+    });
+    if (error && isMissingFn(error.message)) throw error;
+    out.push({ ok: true, label: "دالة المراجعة review_opportunity" });
+  } catch (e) { out.push({ ok: false, label: "دالة المراجعة review_opportunity", err: errText(e) }); }
+
+  st.diag = out;
+  const bad = out.filter(x => !x.ok).length;
+  box.innerHTML = `<div class="diag">
+    ${out.map(x => `<div class="d"><span class="s ${x.ok ? "green" : "red"}">${x.ok ? "✓" : "✕"}</span>
+      <div class="grow"><div>${esc(x.label)}</div>
+      ${x.err ? `<div class="tiny red" style="overflow-wrap:anywhere">${esc(x.err)}</div>` : ""}
+      ${x.note ? `<div class="tiny muted">${esc(x.note)}</div>` : ""}</div></div>`).join("")}
+  </div>
+  <div class="note ${bad ? "bad" : "ok"}" style="margin-top:12px">
+    ${bad ? `${bad} فحص فشل. غالبًا ملحق الإعداد (talia-migration.sql) لسه ما اتشغّلش، أو اتشغّل على مشروع تاني.` : "كل حاجة تمام — اللوحة مربوطة بمشروعك وكل الجداول والدوال موجودة."}
+  </div>`;
+}
+
+/* ---------------- export / import ---------------- */
+function download(name, text, mime) {
+  const blob = new Blob([text], { type: mime + ";charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+}
+function toCSV(rows, cols) {
+  const cell = v => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  return "\ufeff" + [cols.join(",")].concat(rows.map(r => cols.map(c => cell(r[c])).join(","))).join("\r\n");
+}
+const EXPORT_TABLES = ["opportunities", "volunteer_applications", "teams", "team_members", "tasks", "team_permissions", "app_settings", "profiles", "audit_log"];
+
+async function exportAll() {
+  const out = { app: "talia-admin", exported_at: new Date().toISOString(), project: st.cfg.url, tables: {} };
+  for (const t of EXPORT_TABLES) {
+    try { out.tables[t] = await q(st.client.from(t).select("*").limit(5000)); }
+    catch (e) { out.tables[t] = { error: errText(e) }; }
+  }
+  download(`talia-backup-${todayISO()}.json`, JSON.stringify(out, null, 2), "application/json");
+  toast("النسخة نزلت", "ok");
+}
+
+const IMPORT_COLS = {
+  opportunities: ["id", "title", "organizer", "category", "description", "requirements", "age_range", "location", "deadline", "link", "image_url", "status", "created_at", "published_at", "submitted_at", "review_note"],
+  volunteer_applications: ["id", "full_name", "email", "whatsapp", "mobile", "governorate", "age", "guardian_phone", "hours_per_week", "prior_experience", "commitment", "team", "status", "rejection_reason", "consent_given", "created_at"],
+  teams: ["id", "name", "description", "sort_order", "is_active"],
+  team_members: ["id", "team_id", "full_name", "email", "role_in_team", "permissions", "is_active"],
+  tasks: ["id", "team_id", "title", "details", "status", "assignee_name", "due_date"],
+  app_settings: ["key", "value"]
+};
+const IMPORT_REFUSED = { audit_log: "سجل التغييرات إضافة فقط ومش بيتستورد", profiles: "الحسابات بتتعمل من Supabase مش بالاستيراد" };
+
+async function prepareImport(file) {
+  const out = $("#imp-out");
+  const text = await file.text();
+  let json;
+  try { json = JSON.parse(text); } catch (e) { out.innerHTML = `<div class="note bad">الملف مش JSON صالح.</div>`; return; }
+
+  const src = json.tables && typeof json.tables === "object" ? json.tables : json;
+  const plan = {}; const notes = [];
+  Object.keys(src).forEach(t => {
+    if (!Array.isArray(src[t])) return;
+    if (IMPORT_REFUSED[t]) { notes.push(`${t}: ${IMPORT_REFUSED[t]} — اتجاهل`); return; }
+    if (!IMPORT_COLS[t]) { notes.push(`${t}: جدول مش معروف — اتجاهل`); return; }
+    plan[t] = src[t].map(r => {
+      const o = {};
+      IMPORT_COLS[t].forEach(c => { if (r[c] !== undefined) o[c] = r[c]; });
+      return o;
+    }).filter(o => Object.keys(o).length);
+  });
+
+  const total = Object.keys(plan).reduce((n, t) => n + plan[t].length, 0);
+  if (!total) { out.innerHTML = `<div class="note bad">مفيش صفوف صالحة في الملف.${notes.length ? " " + esc(notes.join(" · ")) : ""}</div>`; return; }
+
+  const ok = await confirmBox("تأكيد الاستيراد",
+    `<div class="stack">
+      ${Object.entries(plan).map(([t, rows]) => `<div class="spread"><span>${esc(t)}</span><b>${nf(rows.length)} صف</b></div>`).join("")}
+      ${notes.length ? `<div class="note" style="margin-top:8px">${notes.map(esc).join("<br>")}</div>` : ""}
+      <div class="note bad" style="margin-top:8px">الصفوف اللي فيها نفس الـ id هتتحدّث. الباقي هيتضاف جديد. مفيش حذف.</div>
+    </div>`, "استورد", "gold");
+  if (!ok) { out.innerHTML = `<div class="small muted">اتلغى.</div>`; return; }
+
+  const results = [];
+  for (const [t, rows] of Object.entries(plan)) {
+    const allHaveId = rows.every(r => r.id !== undefined || t === "app_settings");
+    const chunk = 200;
+    let done = 0;
+    try {
+      for (let i = 0; i < rows.length; i += chunk) {
+        const part = rows.slice(i, i + chunk);
+        if (allHaveId) await q(st.client.from(t).upsert(part, { onConflict: t === "app_settings" ? "key" : "id" }));
+        else await q(st.client.from(t).insert(part));
+        done += part.length;
+      }
+      results.push({ t, done, ok: true });
+    } catch (e) {
+      results.push({ t, done, ok: false, err: errText(e) });
+    }
+  }
+  out.innerHTML = `<div class="diag">${results.map(r => `<div class="d">
+    <span class="s ${r.ok ? "green" : "red"}">${r.ok ? "✓" : "✕"}</span>
+    <div class="grow"><div>${esc(r.t)} — ${nf(r.done)} صف</div>
+    ${r.err ? `<div class="tiny red">${esc(r.err)}</div>` : ""}</div></div>`).join("")}</div>`;
+  toast("الاستيراد خلص", "ok");
+  loadSettings(); refreshCounts();
+}
+
+/* =====================================================================
+   نموذج العضو والمهمة والفريق
+   ===================================================================== */
+function memberForm(teamId, m) {
+  const isEdit = !!m;
+  const x = m || {};
+  return `${sheetHead(isEdit ? "تعديل عضو" : "عضو جديد", "العضو ممكن يكون بالاسم بس، وتربطيه بحساب لما يبقى له حساب")}
+  <form id="member-form" class="stack">
+    <div class="grid2">
+      <div class="field span2"><label for="m_name">الاسم *</label>
+        <input class="inp" id="m_name" value="${attr(x.full_name || "")}" required maxlength="120"></div>
+      <div class="field"><label for="m_email">الإيميل</label>
+        <input class="inp mono" id="m_email" type="email" value="${attr(x.email || "")}"></div>
+      <div class="field"><label for="m_role">الدور في الفريق</label>
+        <select class="inp" id="m_role">
+          <option value="member" ${x.role_in_team === "member" ? "selected" : ""}>عضو</option>
+          <option value="lead" ${x.role_in_team === "lead" ? "selected" : ""}>قائد الفريق</option>
+        </select></div>
+      <div class="field span2"><label for="m_profile">ربط بحساب (اختياري)</label>
+        <select class="inp" id="m_profile"><option value="">بدون ربط</option>
+          ${Object.values(st.cache.profiles || {}).map(p => `<option value="${attr(p.id)}" ${x.profile_id === p.id ? "selected" : ""}>${esc(personLabel(p))} — ${esc(p.email || "")}</option>`).join("")}
+        </select>
+        <div class="hint">الربط بيدّي العضو صلاحية إنه يشوف اللوحة لو حسابه عنده دور.</div></div>
+    </div>
+    <div class="field"><label>صلاحيات العضو</label>
+      <div class="stack" style="gap:6px">
+        ${Object.entries(CAPS).map(([k, label]) => `<label class="check">
+          <input type="checkbox" value="${k}" ${(x.permissions || []).includes(k) ? "checked" : ""}>
+          <span>${esc(label)}</span></label>`).join("")}
+      </div></div>
+    <div id="member-err"></div>
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" class="btn ghost" data-act="modal-close">إلغاء</button>
+      <button type="submit" class="btn gold">حفظ</button>
+    </div>
+  </form>`;
+}
+
+function taskForm(teamId, members) {
+  return `${sheetHead("مهمة جديدة")}
+  <form id="task-form" class="stack">
+    <div class="field"><label for="t_title">المهمة *</label>
+      <input class="inp" id="t_title" required maxlength="160"></div>
+    <div class="field"><label for="t_det">تفاصيل</label>
+      <textarea class="inp" id="t_det" rows="3" maxlength="2000"></textarea></div>
+    <div class="grid2">
+      <div class="field"><label for="t_assignee">المكلّف</label>
+        <select class="inp" id="t_assignee"><option value="">بدون</option>
+          ${members.map(m => `<option value="${attr(m.full_name)}" data-pid="${attr(m.profile_id || "")}">${esc(m.full_name)}</option>`).join("")}
+        </select></div>
+      <div class="field"><label for="t_due">الموعد</label>
+        <input class="inp" id="t_due" type="date"></div>
+      <div class="field"><label for="t_status">الحالة</label>
+        <select class="inp" id="t_status">
+          ${Object.entries(TASK_STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}
+        </select></div>
+    </div>
+    <div id="task-err"></div>
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" class="btn ghost" data-act="modal-close">إلغاء</button>
+      <button type="submit" class="btn gold">حفظ</button>
+    </div>
+  </form>`;
+}
+
+function teamForm(t) {
+  return `${sheetHead("تعديل الفريق")}
+  <form id="team-form" class="stack">
+    <div class="field"><label for="tm_name">اسم الفريق *</label>
+      <input class="inp" id="tm_name" value="${attr(t.name || "")}" required maxlength="80"></div>
+    <div class="field"><label for="tm_desc">الوصف</label>
+      <textarea class="inp" id="tm_desc" rows="2" maxlength="500">${esc(t.description || "")}</textarea></div>
+    <div class="grid2">
+      <div class="field"><label for="tm_order">الترتيب</label>
+        <input class="inp" id="tm_order" type="number" value="${attr(t.sort_order || 100)}"></div>
+      <div class="field"><label for="tm_active">مفعّل</label>
+        <select class="inp" id="tm_active">
+          <option value="true" ${t.is_active !== false ? "selected" : ""}>نعم</option>
+          <option value="false" ${t.is_active === false ? "selected" : ""}>لأ</option>
+        </select></div>
+    </div>
+    <div id="team-err"></div>
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" class="btn ghost" data-act="modal-close">إلغاء</button>
+      <button type="submit" class="btn gold">حفظ</button>
+    </div>
+  </form>`;
+}
+
+
+/* =====================================================================
+   الأحداث
+   ===================================================================== */
+function refilter() {
+  if (st.route === "opportunities") renderOppList();
+  else if (st.route === "applications") renderAppList();
+  else if (st.route === "audit") renderAuditList();
+}
+
+function bindOppForm(existing) {
+  const f = $("#opp-form");
+  if (!f) return;
+  f.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const err = $("#opp-err");
+    err.innerHTML = "";
+    const sendReview = !!(ev.submitter && ev.submitter.dataset.send === "review");
+    try {
+      const payload = readOppForm(existing);
+      if (sendReview) payload.status = "in_review";
+      if (existing) {
+        await q(st.client.from("opportunities").update(payload).eq("id", existing.id));
+      } else {
+        payload.created_by = st.me.id;
+        if (!payload.status) payload.status = "draft";
+        await q(st.client.from("opportunities").insert(payload));
+      }
+      closeModal();
+      toast(existing ? "الفرصة اتحفظت" : (sendReview ? "الفرصة اتبعتت للمراجعة" : "الفرصة اتضافت كمسودة"), "ok");
+      await paint(); refreshCounts();
+    } catch (e2) {
+      err.innerHTML = `<div class="note bad" style="margin-top:10px">${esc(errText(e2))}</div>`;
+    }
+  });
+}
+
+function returnModal(o) {
+  openModal(`${sheetHead("إرجاع للمسودة", o.title)}
+    <div class="field"><label for="ret-reason">سبب الإرجاع *</label>
+      <textarea class="inp" id="ret-reason" rows="3" placeholder="مثال: الرابط مش شغال، والموعد غلط"></textarea>
+      <div class="hint">السبب بيتسجل في السجل وبيظهر لصاحب الفرصة.</div></div>
+    <div id="ret-err"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn ghost" data-act="modal-close">إلغاء</button>
+      <button class="btn gold" id="ret-go">إرجاع</button>
+    </div>`);
+  $("#ret-go").onclick = async () => {
+    const reason = $("#ret-reason").value.trim();
+    if (!reason) { $("#ret-err").innerHTML = `<div class="note bad" style="margin-top:10px">لازم سبب مكتوب.</div>`; return; }
+    try {
+      await q(st.client.rpc("review_opportunity", { p_id: o.id, p_decision: "return", p_reason: reason }));
+      closeModal(); toast("رجعت للمسودة", "ok");
+      await paint(); refreshCounts();
+    } catch (e) { $("#ret-err").innerHTML = `<div class="note bad" style="margin-top:10px">${esc(errText(e))}</div>`; }
+  };
+}
+
+async function act(name, el) {
+  const id = el.dataset.id;
+
+  switch (name) {
+    case "burger": return toggleSide();
+    case "go": return go(el.dataset.route);
+    case "retry": return paint();
+    case "retry-boot": return startApp();
+    case "reset-cfg": clearCfg(); st.client = null; st.cfg = null; return renderSetup();
+    case "modal-close": return closeModal();
+    case "logout": {
+      try { await st.client.auth.signOut(); } catch (e) { /* ignore */ }
+      st.session = null; st.me = null; st.role = null;
+      closeModal(); return renderLogin();
+    }
+
+    /* ---- الفرص ---- */
+    case "new-opp": openModal(oppForm(null)); return bindOppForm(null);
+    case "edit-opp": {
+      const o = (st.cache.opps || []).find(x => x.id === id);
+      if (!o) return toast("الفرصة مش موجودة في الصفحة، اعملي تحديث", "err");
+      openModal(oppForm(o)); return bindOppForm(o);
+    }
+    case "preview-opp": {
+      const o = (st.cache.opps || []).find(x => x.id === id);
+      if (!o) return toast("الفرصة مش موجودة، اعملي تحديث", "err");
+      return previewOpp(o);
+    }
+    case "submit-opp": {
+      await q(st.client.from("opportunities").update({ status: "in_review" }).eq("id", id));
+      toast("اتبعتت للمراجعة", "ok"); await paint(); return refreshCounts();
+    }
+    case "publish-opp":
+    case "review-publish": {
+      await q(st.client.rpc("review_opportunity", { p_id: id, p_decision: "publish" }));
+      closeModal(); toast("اتنشرت — ظاهرة على الموقع دلوقتي", "ok");
+      await paint(); return refreshCounts();
+    }
+    case "review-return": {
+      const o = (st.cache.opps || []).find(x => x.id === id);
+      return returnModal(o || { id, title: "" });
+    }
+    case "close-opp": {
+      await q(st.client.from("opportunities").update({ status: "closed" }).eq("id", id));
+      toast("اتقفلت", "ok"); await paint(); return refreshCounts();
+    }
+    case "archive-opp": {
+      await q(st.client.from("opportunities").update({ status: "archived" }).eq("id", id));
+      toast("اتأرشفت", "ok"); await paint(); return refreshCounts();
+    }
+    case "del-opp": {
+      const o = (st.cache.opps || []).find(x => x.id === id) || {};
+      const ok = await confirmBox("حذف فرصة", `هتتشال خالص: <b>${esc(o.title || "")}</b>.<br>الحذف بيتسجل في سجل التغييرات ومش ممكن يترجع.`, "احذفي", "danger");
+      if (!ok) return;
+      await q(st.client.from("opportunities").delete().eq("id", id));
+      toast("اتشالت", "ok"); await paint(); return refreshCounts();
+    }
+
+    /* ---- الطلبات ---- */
+    case "app-open": {
+      const a = (st.cache.apps || []).find(x => x.id === id);
+      if (!a) return toast("الطلب مش موجود، اعملي تحديث", "err");
+      return appDrawer(a);
+    }
+    case "app-save": {
+      const status = $("#app-dec").value;
+      const reason = ($("#app-reason") ? $("#app-reason").value : "").trim();
+      const errBox = $("#app-err");
+      if (status === "rejected" && !reason) {
+        errBox.innerHTML = `<div class="note bad" style="margin-top:10px">الرفض محتاج سبب مكتوب — الداتابيز هترفض الحفظ من غيره.</div>`;
+        return;
+      }
+      const patch = { status };
+      patch.rejection_reason = status === "rejected" ? reason : null;
+      await q(st.client.from("volunteer_applications").update(patch).eq("id", id));
+      closeModal(); toast("القرار اتحفظ", "ok");
+      await paint(); return refreshCounts();
+    }
+
+    /* ---- الفرق ---- */
+    case "team-open": return go("teams", id);
+    case "team-edit": {
+      const t = (st.cache.teamsFull.teams || []).find(x => String(x.id) === String(id));
+      if (!t) return;
+      openModal(teamForm(t));
+      $("#team-form").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        try {
+          await q(st.client.from("teams").update({
+            name: $("#tm_name").value.trim(),
+            description: $("#tm_desc").value.trim() || null,
+            sort_order: Number($("#tm_order").value) || 100,
+            is_active: $("#tm_active").value === "true"
+          }).eq("id", t.id));
+          closeModal(); toast("الفريق اتعدّل", "ok"); await paint();
+        } catch (e) { $("#team-err").innerHTML = `<div class="note bad">${esc(errText(e))}</div>`; }
+      });
+      return;
+    }
+    case "member-add": {
+      const teamId = el.dataset.team;
+      openModal(memberForm(teamId));
+      $("#member-form").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const perms = $$("#member-form input[type=checkbox]:checked").map(c => c.value);
+        try {
+          await q(st.client.from("team_members").insert({
+            team_id: Number(teamId),
+            full_name: $("#m_name").value.trim(),
+            email: $("#m_email").value.trim() || null,
+            role_in_team: $("#m_role").value,
+            profile_id: $("#m_profile").value || null,
+            permissions: perms
+          }));
+          closeModal(); toast("العضو اتضاف", "ok"); await paint();
+        } catch (e) { $("#member-err").innerHTML = `<div class="note bad">${esc(errText(e))}</div>`; }
+      });
+      return;
+    }
+    case "member-edit": {
+      const m = (st.cache.teamsFull.members || []).find(x => String(x.id) === String(id));
+      if (!m) return;
+      openModal(memberForm(m.team_id, m));
+      $("#member-form").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const perms = $$("#member-form input[type=checkbox]:checked").map(c => c.value);
+        try {
+          await q(st.client.from("team_members").update({
+            full_name: $("#m_name").value.trim(),
+            email: $("#m_email").value.trim() || null,
+            role_in_team: $("#m_role").value,
+            profile_id: $("#m_profile").value || null,
+            permissions: perms
+          }).eq("id", m.id));
+          closeModal(); toast("اتعدّل", "ok"); await paint();
+        } catch (e) { $("#member-err").innerHTML = `<div class="note bad">${esc(errText(e))}</div>`; }
+      });
+      return;
+    }
+    case "member-del": {
+      const ok = await confirmBox("حذف عضو", "هيتشال من الفريق. السجل بيحتفظ بالحركة.", "احذفي", "danger");
+      if (!ok) return;
+      await q(st.client.from("team_members").delete().eq("id", id));
+      toast("اتشال", "ok"); return paint();
+    }
+    case "task-add": {
+      const teamId = el.dataset.team;
+      const members = (st.cache.teamsFull.members || []).filter(m => String(m.team_id) === String(teamId));
+      openModal(taskForm(teamId, members));
+      $("#task-form").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const sel = $("#t_assignee");
+        const opt = sel.options[sel.selectedIndex];
+        try {
+          await q(st.client.from("tasks").insert({
+            team_id: Number(teamId),
+            title: $("#t_title").value.trim(),
+            details: $("#t_det").value.trim() || null,
+            assignee_name: sel.value || null,
+            assignee_profile_id: (opt && opt.dataset.pid) || null,
+            due_date: $("#t_due").value || null,
+            status: $("#t_status").value,
+            created_by: st.me.id
+          }));
+          closeModal(); toast("المهمة اتضافت", "ok"); await paint();
+        } catch (e) { $("#task-err").innerHTML = `<div class="note bad">${esc(errText(e))}</div>`; }
+      });
+      return;
+    }
+    case "task-next": {
+      const t = (st.cache.teamsFull.tasks || []).find(x => String(x.id) === String(id));
+      if (!t) return;
+      const next = t.status === "todo" ? "doing" : t.status === "doing" ? "done" : "todo";
+      await q(st.client.from("tasks").update({ status: next }).eq("id", id));
+      return paint();
+    }
+    case "task-del": {
+      const ok = await confirmBox("حذف مهمة", "هتتشال من الفريق.", "احذفي", "danger");
+      if (!ok) return;
+      await q(st.client.from("tasks").delete().eq("id", id));
+      return paint();
+    }
+    case "perm-toggle": {
+      const teamId = Number(el.dataset.team), cap = el.dataset.cap;
+      const on = el.classList.contains("on");
+      await q(st.client.from("team_permissions").upsert(
+        { team_id: teamId, capability: cap, allowed: !on, updated_at: new Date().toISOString() },
+        { onConflict: "team_id,capability" }));
+      el.classList.toggle("on");
+      el.setAttribute("aria-pressed", String(!on));
+      return;
+    }
+
+    /* ---- السجل ---- */
+    case "audit-more": {
+      const from = (st.cache.audit || []).length;
+      const rows = await q(st.client.from("audit_log").select("*").order("at", { ascending: false }).range(from, from + 99));
+      if (!rows.length) return toast("مفيش سطور أقدم", "ok");
+      st.cache.audit = (st.cache.audit || []).concat(rows);
+      return renderAuditList();
+    }
+
+    /* ---- الإعدادات ---- */
+    case "conn-test": {
+      const { error } = await st.client.from("teams").select("name").limit(1);
+      if (error) return toast("الاتصال فشل: " + errText(error), "err");
+      return toast("الاتصال شغال، والفرق موجودة", "ok");
+    }
+    case "conn-change": {
+      const ok = await confirmBox("تغيير الاتصال", "هيتمسح الرابط والمفتاح من المتصفح ده، وهترجعي لشاشة الربط. البيانات في الداتابيز مش هتتأثر.", "كمّلي", "gold");
+      if (!ok) return;
+      clearCfg(); st.client = null; st.cfg = null; st.session = null;
+      return renderSetup();
+    }
+    case "diag-run": return runDiagnostics();
+    case "export-json": return exportAll();
+    case "export-csv-apps": {
+      const rows = await q(st.client.from("volunteer_applications").select("*").order("created_at", { ascending: false }).limit(5000));
+      const cols = ["full_name", "email", "whatsapp", "mobile", "governorate", "age", "guardian_phone", "hours_per_week", "prior_experience", "commitment", "team", "status", "rejection_reason", "created_at"];
+      download(`talia-applications-${todayISO()}.csv`, toCSV(rows, cols), "text/csv");
+      return toast("ملف الطلبات نزل", "ok");
+    }
+    case "export-csv-opps": {
+      const rows = await q(st.client.from("opportunities").select("*").order("created_at", { ascending: false }).limit(5000));
+      const cols = ["title", "organizer", "category", "description", "requirements", "age_range", "location", "deadline", "link", "image_url", "status", "created_at", "published_at"];
+      download(`talia-opportunities-${todayISO()}.csv`, toCSV(rows, cols), "text/csv");
+      return toast("ملف الفرص نزل", "ok");
+    }
+    case "settings-save": {
+      const name = $("#set-name").value.trim();
+      const cats = $("#set-cats").value.split(/[،,]/).map(s => s.trim()).filter(Boolean);
+      await q(st.client.from("app_settings").upsert({ key: "platform", value: { name }, updated_by: st.me.id, updated_at: new Date().toISOString() }, { onConflict: "key" }));
+      await q(st.client.from("app_settings").upsert({ key: "categories", value: cats, updated_by: st.me.id, updated_at: new Date().toISOString() }, { onConflict: "key" }));
+      st.cats = cats; st.platform = { name };
+      toast("الإعدادات اتحفظت", "ok");
+      return paint();
+    }
+  }
+}
+
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  if (el.dataset.act === "modal-bg") return;
+  try { await act(el.dataset.act, el); }
+  catch (err) { toast(errText(err), "err"); }
+});
+
+document.addEventListener("input", (e) => { if (e.target.dataset && e.target.dataset.f) refilter(); });
+document.addEventListener("change", async (e) => {
+  if (e.target.dataset && e.target.dataset.f) return refilter();
+  const sel = e.target.closest("[data-role-for]");
+  if (sel) {
+    const pid = sel.dataset.roleFor;
+    try {
+      await q(st.client.from("profiles").update({ role: sel.value }).eq("id", pid));
+      toast("الصلاحية اتغيرت", "ok");
+      st.cache.profiles = null;
+      await paint();
+    } catch (err) { toast(errText(err), "err"); await paint(); }
+  }
+});
+
+document.addEventListener("change", async (e) => {
+  if (e.target && e.target.id === "imp-file" && e.target.files && e.target.files[0]) {
+    const nm = document.querySelector("#imp-name");
+    if (nm) nm.textContent = e.target.files[0].name;
+    try { await prepareImport(e.target.files[0]); }
+    catch (err) { $("#imp-out").innerHTML = `<div class="note bad">${esc(errText(err))}</div>`; }
+  }
+});
+
+window.addEventListener("hashchange", () => { if (st.role) paint(); });
+
+/* ---------------- بدء ---------------- */
+boot();
+</script>
+</body>
+</html>
